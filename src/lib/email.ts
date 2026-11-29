@@ -14,15 +14,16 @@ export const APP_URL = (
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 /**
- * Sends an email. Uses whichever is configured:
+ * Sends an email. Uses whichever is configured, in this order:
+ *  - Outlook: OUTLOOK_USER + OUTLOOK_PASSWORD (findMe's official Outlook.com account; an app
+ *    password if the account has two-step verification). Free, no domain needed.
  *  - Gmail: GMAIL_USER + GMAIL_APP_PASSWORD (a Google "app password", not your normal password).
- *    Free, about 500 emails a day, no domain needed.
  *  - Resend: RESEND_API_KEY + EMAIL_FROM (needs a domain you own).
  * With neither, it does nothing and the app relies on in-app notifications.
  */
 /** True when an email service (Gmail or Resend) is set up. */
 export const emailConfigured = () =>
-  !!((process.env.GMAIL_USER && process.env.GMAIL_APP_PASSWORD) || (process.env.RESEND_API_KEY && process.env.EMAIL_FROM));
+  !!(smtpAccount() || (process.env.RESEND_API_KEY && process.env.EMAIL_FROM));
 
 /**
  * Sends one email. Replies go to findMe's official inbox unless `replyTo` says otherwise (a
@@ -30,7 +31,7 @@ export const emailConfigured = () =>
  */
 export async function sendEmail({ to, subject, html, replyTo = SUPPORT_EMAIL }: { to: string; subject: string; html: string; replyTo?: string }): Promise<boolean> {
   const mail: Mail = { to, subject: cleanSubject(subject), html, text: htmlToText(html), replyTo };
-  if (process.env.GMAIL_USER && process.env.GMAIL_APP_PASSWORD) return sendWithGmail(mail);
+  if (smtpAccount()) return sendWithSmtp(mail);
   if (process.env.RESEND_API_KEY && process.env.EMAIL_FROM) return sendWithResend(mail);
   console.info(`[email] skipped (no email service configured): "${subject}"`);
   return false;
@@ -75,23 +76,29 @@ export function htmlToText(html: string) {
     .trim();
 }
 
-let gmail: nodemailer.Transporter | null = null;
+/** The mailbox findMe signs in to and sends from: Outlook first, then Gmail. */
+function smtpAccount() {
+  const e = process.env;
+  if (e.OUTLOOK_USER && e.OUTLOOK_PASSWORD) return { provider: "Outlook", user: e.OUTLOOK_USER, pass: e.OUTLOOK_PASSWORD, host: "smtp-mail.outlook.com" };
+  if (e.GMAIL_USER && e.GMAIL_APP_PASSWORD) return { provider: "Gmail", user: e.GMAIL_USER, pass: e.GMAIL_APP_PASSWORD.replace(/\s/g, ""), host: "smtp.gmail.com" };
+  return null;
+}
 
-async function sendWithGmail({ to, subject, html, text, replyTo }: Mail) {
-  const user = process.env.GMAIL_USER!;
-  gmail ??= nodemailer.createTransport({
-    service: "gmail",
-    auth: { user, pass: process.env.GMAIL_APP_PASSWORD!.replace(/\s/g, "") },
-  });
-  // Gmail only vouches (SPF/DKIM) for mail from the account that signs in, so the From address is
-  // always that account; EMAIL_FROM can only change the name shown. A different address here is
-  // the most common reason mail lands in spam.
+let smtp: nodemailer.Transporter | null = null;
+
+async function sendWithSmtp({ to, subject, html, text, replyTo }: Mail) {
+  const { provider, user, pass, host } = smtpAccount()!;
+  // Port 587 with STARTTLS works for both Outlook.com and Gmail.
+  smtp ??= nodemailer.createTransport({ host, port: 587, secure: false, requireTLS: true, auth: { user, pass } });
+  // The provider only vouches (SPF/DKIM) for mail from the account that signs in, so the From
+  // address is always that account; EMAIL_FROM can only change the name shown. A different
+  // address here is the most common reason mail lands in spam (Outlook rejects it outright).
   const name = (process.env.EMAIL_FROM ?? "").match(/^\s*"?([^"<]+?)"?\s*</)?.[1]?.trim() || "findMe";
   try {
-    await gmail.sendMail({ from: { name, address: user }, to, subject, html, text, replyTo: replyTo.toLowerCase() === user.toLowerCase() ? undefined : replyTo, headers: headers() });
+    await smtp.sendMail({ from: { name, address: user }, to, subject, html, text, replyTo: replyTo.toLowerCase() === user.toLowerCase() ? undefined : replyTo, headers: headers() });
     return true;
   } catch (e) {
-    console.error("[email] Gmail send failed:", e);
+    console.error(`[email] ${provider} send failed:`, e);
     return false;
   }
 }
