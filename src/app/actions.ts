@@ -19,7 +19,7 @@ import { MODE_COOKIE, MODE_COOKIE_OPTIONS } from "@/lib/mode";
 import { cleanNin, deleteNinRecords, isNinFormat, verifyNin } from "@/lib/nin";
 import { APP_URL, emailConfigured, emailLayout, sendEmail } from "@/lib/email";
 import { publicName } from "@/lib/names";
-import { emailAdmins, emailAdminsNumberToVerify, emailAdminsReport, isAdmin } from "@/lib/admin";
+import { emailAdmins, emailAdminsNumberToVerify, emailAdminsReport, emailNewSignup, isAdmin } from "@/lib/admin";
 import { clearChat, completeJob } from "@/lib/jobs";
 import { asRateUnit } from "@/lib/price";
 import { createHash } from "node:crypto";
@@ -183,6 +183,8 @@ export async function registerAction(_: FormState, fd: FormData): Promise<FormSt
   // Let the admins know there's a new number to verify by call (after responding, so sign-up never waits).
   if (phone) {
     after(() => emailAdminsNumberToVerify({ uid, name, email, role, phone }).catch((e) => console.error("[findMe] admin verify email failed:", e)));
+  } else {
+    after(() => emailNewSignup({ name, email, role }).catch((e) => console.error("[findMe] new sign-up email failed:", e)));
   }
   if (ninRaw) {
     // Optional ID check. If it fails, the account still exists and they can retry from their profile.

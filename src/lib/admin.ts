@@ -15,8 +15,13 @@ const MAIN_ADMIN = SUPPORT_EMAIL;
 /** Where admin emails go: the main admin plus everyone in ADMIN_EMAILS (no duplicates). */
 const adminInbox = () => [...new Set([MAIN_ADMIN, ...adminEmails().map((e) => e.toLowerCase())])];
 
-/** Also gets the sign-up emails (new clients and pros, and changed numbers) to call and verify them. Email only: not an admin login. */
-const SIGNUP_INBOX = [SUPPORT_EMAIL];
+/**
+ * Also get the sign-up emails (new clients and pros, and changed numbers) to call and verify them.
+ * Email only: not an admin login. For now Dominic and Tyler handle these, until the official inbox
+ * (SUPPORT_EMAIL, which still gets them as the main admin) is fully set up.
+ */
+const SIGNUP_INBOX = ["dominicnyong121@gmail.com", "tylerhillary03@gmail.com"];
+const signupInbox = () => [...new Set([...adminInbox(), ...SIGNUP_INBOX])];
 
 /**
  * Puts an admin email under the bell too, for every admin account (team emails and admin: true),
@@ -83,8 +88,29 @@ export async function emailAdminsNumberToVerify(p: { uid: string; name: string; 
     footnote: "On your phone? The admin page has a Call button for each person.",
   });
   await Promise.all([
-    ...[...new Set([...adminInbox(), ...SIGNUP_INBOX])].map((to) => sendEmail({ to, subject: `Verify number: ${p.name} (${formatNgPhone(p.phone)})`, html })),
+    ...signupInbox().map((to) => sendEmail({ to, subject: `Verify number: ${p.name} (${formatNgPhone(p.phone)})`, html })),
     notifyAdminsInApp(title, `Call ${formatNgPhone(p.phone)} to verify this number. Their code: ${code}.`, "/admin/verifications").catch(() => {}),
+  ]);
+}
+
+/** A new account with no phone number yet (clients may skip it): there's nothing to call, but the team still hears about it. */
+export async function emailNewSignup(p: { name: string; email: string; role: string }) {
+  const who = p.role === "provider" ? "professional" : "client";
+  const html = emailLayout({
+    name: "",
+    title: `New ${who}: ${p.name}`,
+    body: `${p.name} just created a findMe account. They didn't add a phone number yet, so there's no number to verify. You'll get another email when they add one.`,
+    href: "/admin/verifications",
+    cta: "Open admin",
+    details: [
+      ["Name", p.name],
+      ["Account", `${who === "professional" ? "Professional" : "Client"} · ${p.email}`],
+      ["Phone", "Not added yet"],
+    ],
+  });
+  await Promise.all([
+    ...signupInbox().map((to) => sendEmail({ to, subject: `New ${who}: ${p.name}`, html })),
+    notifyAdminsInApp(`New ${who}: ${p.name}`, `${p.email} signed up without a phone number.`, "/admin/verifications").catch(() => {}),
   ]);
 }
 
