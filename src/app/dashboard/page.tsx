@@ -35,6 +35,7 @@ import { ProviderCard } from "@/components/provider-card";
 import { OfferButton } from "./offer-button";
 import { BioPrompt } from "./bio-prompt";
 import { MIN_BIO } from "@/lib/bio";
+import { getWorkPhotos } from "@/lib/works";
 import { jobStatusLabel } from "@/lib/job-status";
 import { Avatar, btn, cn, formatMoney, timeAgo } from "@/components/ui";
 import { CategoryIcon } from "@/components/category-icon";
@@ -86,9 +87,10 @@ async function Overview({ searchParams }: { searchParams: Promise<Record<string,
   // Your own LGA first; the buttons add the rest of your state (?wider=state), then everywhere (?wider=all).
   const wider: Wider = sp.wider === "all" ? "all" : sp.wider === "state" ? "state" : "none";
   const place: Place = { state: profile.state, lga: profile.lga };
-  const [open, nearby] = await Promise.all([
+  const [open, nearby, workPhotos] = await Promise.all([
     isPro ? getOpenJobsFor(user.id, [profile.category, ...services.map((s) => s.category)], place) : null,
     isPro ? null : availablePros(user.id, place, asked[0]?.category),
+    isPro ? getWorkPhotos(user.id).then((w) => w.length).catch(() => 0) : 0,
   ]);
 
   const hour = Number(new Intl.DateTimeFormat("en-NG", { timeZone: TZ, hour: "numeric", hourCycle: "h23" }).format(now));
@@ -249,7 +251,7 @@ async function Overview({ searchParams }: { searchParams: Promise<Record<string,
         </div>
 
         <aside className="space-y-5 sm:space-y-6">
-          <FadeIn delay={0.12}>{isPro ? <ProfilePanel profile={profile} services={services} /> : <BecomeProPanel hasProfile={user.role === "provider"} />}</FadeIn>
+          <FadeIn delay={0.12}>{isPro ? <ProfilePanel profile={profile} services={services} workPhotos={workPhotos} /> : <BecomeProPanel hasProfile={user.role === "provider"} />}</FadeIn>
           <FadeIn delay={0.16}>
             <SafetyPanel />
           </FadeIn>
@@ -593,13 +595,14 @@ function ExplorePanel() {
   );
 }
 
-function ProfilePanel({ profile, services }: { profile: Profile; services: MyService[] }) {
+function ProfilePanel({ profile, services, workPhotos }: { profile: Profile; services: MyService[]; workPhotos: number }) {
   const steps = [
     { done: !!profile.phone, label: "Add your phone or business line", href: "/dashboard/profile" },
     { done: profile.headline.length > 5, label: "Write a headline", href: "/dashboard/profile" },
     { done: profile.bio.trim().length >= MIN_BIO, label: "Tell people about yourself", href: "/dashboard/profile" },
     { done: profile.skills.length >= 3, label: "List at least 3 skills", href: "/dashboard/profile" },
     { done: services.length > 0, label: "Publish your first service", href: "/dashboard/services?new=1" },
+    { done: workPhotos > 0, label: "Add photos of your work", href: "/dashboard/profile#work-photos" },
     { done: !!profile.avatar, label: "Add a profile photo", href: "/dashboard/profile" },
   ];
   const done = steps.filter((s) => s.done).length;

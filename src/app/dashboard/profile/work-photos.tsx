@@ -63,12 +63,14 @@ export function WorkPhotosManager({ photos }: { photos: Photo[] }) {
   }
 
   return (
-    <section className="card p-5 sm:p-6">
-      <p className="flex items-center gap-2 font-bold"><Images className="size-5 text-brand-600" /> Photos of your work</p>
-      <p className="mt-1 text-sm text-muted">Clients trust what they can see. Add photos of jobs you&apos;ve done; they appear on your public profile.</p>
+    <section id="work-photos" className="card scroll-mt-24 p-5 sm:p-6">
+      <div className="flex items-center justify-between gap-3">
+        <p className="flex items-center gap-2 font-bold"><Images className="size-5 text-brand-600" /> Photos of your work</p>
+        <span className="text-xs font-semibold tabular-nums text-muted">{photos.length}/{MAX_WORK_PHOTOS}</span>
+      </div>
+      <p className="mt-1 text-sm text-muted">Show up to {MAX_WORK_PHOTOS} photos of jobs you&apos;ve done. Clients see them on your profile before they book you.</p>
 
-      {photos.length > 0 && (
-        <ul className="mt-4 grid grid-cols-3 gap-2">
+      <ul className="mt-4 grid grid-cols-3 gap-2">
           {photos.map((p) => (
             <li key={p.id} className="group relative aspect-square overflow-hidden rounded-xl bg-zinc-100">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -92,8 +94,21 @@ export function WorkPhotosManager({ photos }: { photos: Photo[] }) {
               {p.caption && <p className="absolute inset-x-0 bottom-0 truncate bg-gradient-to-t from-black/60 to-transparent px-2 pb-1.5 pt-4 text-[11px] font-medium text-white">{p.caption}</p>}
             </li>
           ))}
+          {/* Empty slots: tap one to add photos. */}
+          {Array.from({ length: Math.max(0, room) }, (_, i) => (
+            <li key={`slot-${i}`}>
+              <button
+                type="button"
+                disabled={busy !== null}
+                onClick={() => input.current?.click()}
+                aria-label="Add a photo"
+                className="grid aspect-square w-full place-items-center rounded-xl border-2 border-dashed border-line text-muted transition hover:border-brand-300 hover:bg-brand-50/50 hover:text-brand-600"
+              >
+                <ImagePlus className="size-5" />
+              </button>
+            </li>
+          ))}
         </ul>
-      )}
 
       {room > 0 ? (
         <div className="mt-4 space-y-2">
@@ -102,9 +117,7 @@ export function WorkPhotosManager({ photos }: { photos: Photo[] }) {
           <button type="button" disabled={busy !== null} onClick={() => input.current?.click()} className={cn(btn("outline", "md"), "w-full")}>
             {busy ? <><Loader2 className="size-4 animate-spin" /> {busy}</> : <><ImagePlus className="size-4" /> Add photos</>}
           </button>
-          <p className="text-xs text-muted">
-            {photos.length}/{MAX_WORK_PHOTOS} photos. We shrink each one so it loads fast on mobile data.
-          </p>
+          <p className="text-xs text-muted">We shrink each photo so it loads fast on mobile data.</p>
         </div>
       ) : (
         <p className="mt-4 text-xs text-muted">You&apos;re showing the most photos allowed ({MAX_WORK_PHOTOS}). Remove one to add another.</p>

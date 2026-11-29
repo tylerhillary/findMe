@@ -60,9 +60,9 @@ async function Content({ searchParams }: { searchParams: PageProps<"/dashboard/p
       <div className="mt-8 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
         <ProfileForm profile={profile} startListed={setup} />
         <div className="space-y-6 lg:sticky lg:top-10">
+          {user.role === "provider" && <WorkPhotosManager photos={works} />}
           {(nin.verified || ninChecksEnabled()) && <VerifyNinCard verified={nin.verified} last4={nin.last4} lastError={nin.lastError} isPro={user.role === "provider"} />}
           {user.role === "provider" && <PayoutForm banks={banks} current={payout ? { bankName: payout.bankName, bankCode: payout.bankCode ?? "", accountNumber: payout.accountNumber, accountName: payout.accountName, verified: !!payout.recipientCode } : null} />}
-          {user.role === "provider" && <WorkPhotosManager photos={works} />}
           <SkillsManager skills={profile.skills} />
         </div>
       </div>
