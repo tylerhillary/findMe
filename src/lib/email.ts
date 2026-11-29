@@ -1,6 +1,7 @@
 import "server-only";
 import nodemailer from "nodemailer";
 import { SUPPORT_EMAIL } from "./company";
+import { db } from "./firebase-admin";
 
 /**
  * Base URL used in links inside emails: NEXT_PUBLIC_APP_URL if set, otherwise the site's live
@@ -15,13 +16,15 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 
 /**
  * Sends an email. Uses whichever is configured, in this order:
- *  - Outlook: OUTLOOK_USER + OUTLOOK_PASSWORD (findMe's official Outlook.com account; an app
- *    password if the account has two-step verification). Free, no domain needed.
+ *  - Outlook: OUTLOOK_USER + OUTLOOK_CLIENT_ID + OUTLOOK_REFRESH_TOKEN (findMe's official
+ *    Outlook.com account, signed in with Microsoft once by `node scripts/outlook-login.mjs`).
+ *    Microsoft turned off password sign-in for Outlook.com mailboxes, so OUTLOOK_PASSWORD only
+ *    works for the rare mailbox that still allows it. Free, no domain needed.
  *  - Gmail: GMAIL_USER + GMAIL_APP_PASSWORD (a Google "app password", not your normal password).
  *  - Resend: RESEND_API_KEY + EMAIL_FROM (needs a domain you own).
  * With neither, it does nothing and the app relies on in-app notifications.
  */
-/** True when an email service (Gmail or Resend) is set up. */
+/** True when an email service (Outlook, Gmail or Resend) is set up. */
 export const emailConfigured = () =>
   !!(smtpAccount() || (process.env.RESEND_API_KEY && process.env.EMAIL_FROM));
 
@@ -30,14 +33,17 @@ export const emailConfigured = () =>
  * customer's message to findMe is answered by replying straight to the customer).
  */
 export async function sendEmail({ to, subject, html, replyTo = SUPPORT_EMAIL }: { to: string; subject: string; html: string; replyTo?: string }): Promise<boolean> {
-  const mail: Mail = { to, subject: cleanSubject(subject), html, text: htmlToText(html), replyTo };
+  // findMe's official inbox gets a hidden copy of everything sent to customers, so the team can see
+  // every message that went out.
+  const bcc = to.toLowerCase() === SUPPORT_EMAIL ? undefined : SUPPORT_EMAIL;
+  const mail: Mail = { to, bcc, subject: cleanSubject(subject), html, text: htmlToText(html), replyTo };
   if (smtpAccount()) return sendWithSmtp(mail);
   if (process.env.RESEND_API_KEY && process.env.EMAIL_FROM) return sendWithResend(mail);
   console.info(`[email] skipped (no email service configured): "${subject}"`);
   return false;
 }
 
-type Mail = { to: string; subject: string; html: string; text: string; replyTo: string };
+type Mail = { to: string; bcc?: string; subject: string; html: string; text: string; replyTo: string };
 
 /**
  * Headers inbox providers (Gmail, Yahoo, Outlook) look for on genuine automated mail. The
@@ -76,26 +82,65 @@ export function htmlToText(html: string) {
     .trim();
 }
 
+type SmtpAccount = { provider: string; user: string; host: string } & ({ pass: string } | { oauth: true });
+
 /** The mailbox findMe signs in to and sends from: Outlook first, then Gmail. */
-function smtpAccount() {
+function smtpAccount(): SmtpAccount | null {
   const e = process.env;
-  if (e.OUTLOOK_USER && e.OUTLOOK_PASSWORD) return { provider: "Outlook", user: e.OUTLOOK_USER, pass: e.OUTLOOK_PASSWORD, host: "smtp-mail.outlook.com" };
-  if (e.GMAIL_USER && e.GMAIL_APP_PASSWORD) return { provider: "Gmail", user: e.GMAIL_USER, pass: e.GMAIL_APP_PASSWORD.replace(/\s/g, ""), host: "smtp.gmail.com" };
+  const outlook = "smtp-mail.outlook.com";
+  if (e.OUTLOOK_USER && e.OUTLOOK_CLIENT_ID && e.OUTLOOK_REFRESH_TOKEN) return { provider: "Outlook", user: e.OUTLOOK_USER, host: outlook, oauth: true };
+  if (e.OUTLOOK_USER && e.OUTLOOK_PASSWORD) return { provider: "Outlook", user: e.OUTLOOK_USER, host: outlook, pass: e.OUTLOOK_PASSWORD };
+  if (e.GMAIL_USER && e.GMAIL_APP_PASSWORD) return { provider: "Gmail", user: e.GMAIL_USER, host: "smtp.gmail.com", pass: e.GMAIL_APP_PASSWORD.replace(/\s/g, "") };
   return null;
+}
+
+const MS_TOKEN_URL = "https://login.microsoftonline.com/consumers/oauth2/v2.0/token";
+const MS_SCOPE = "https://outlook.office.com/SMTP.Send offline_access";
+let msToken: { value: string; expires: number } | null = null;
+
+/**
+ * A short-lived Microsoft access token for sending from the Outlook account. Microsoft hands out a
+ * new refresh token each time; it's kept in Firestore (config/outlook) so the sign-in never runs out
+ * as long as findMe sends at least one email every 90 days. OUTLOOK_REFRESH_TOKEN is the first one.
+ */
+async function outlookAccessToken() {
+  if (msToken && msToken.expires > Date.now() + 60_000) return msToken.value;
+  const doc = db().collection("config").doc("outlook");
+  const saved = (await doc.get()).data()?.refreshToken as string | undefined;
+  const tryToken = async (refreshToken: string) => {
+    const res = await fetch(MS_TOKEN_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ client_id: process.env.OUTLOOK_CLIENT_ID!, grant_type: "refresh_token", refresh_token: refreshToken, scope: MS_SCOPE }),
+    });
+    const json = (await res.json()) as { access_token?: string; refresh_token?: string; expires_in?: number; error_description?: string };
+    if (!res.ok || !json.access_token) throw new Error(`Microsoft sign-in failed: ${json.error_description ?? res.status}`);
+    return json;
+  };
+  // The saved token is the newest; fall back to the one in Vercel if it was replaced by a fresh sign-in.
+  const json = saved ? await tryToken(saved).catch(() => tryToken(process.env.OUTLOOK_REFRESH_TOKEN!)) : await tryToken(process.env.OUTLOOK_REFRESH_TOKEN!);
+  if (json.refresh_token) await doc.set({ refreshToken: json.refresh_token, updatedAt: Date.now() }).catch((e) => console.error("[email] couldn't save Outlook token:", e));
+  msToken = { value: json.access_token!, expires: Date.now() + (json.expires_in ?? 3600) * 1000 };
+  return msToken.value;
 }
 
 let smtp: nodemailer.Transporter | null = null;
 
-async function sendWithSmtp({ to, subject, html, text, replyTo }: Mail) {
-  const { provider, user, pass, host } = smtpAccount()!;
-  // Port 587 with STARTTLS works for both Outlook.com and Gmail.
-  smtp ??= nodemailer.createTransport({ host, port: 587, secure: false, requireTLS: true, auth: { user, pass } });
+async function sendWithSmtp({ to, bcc, subject, html, text, replyTo }: Mail) {
+  const account = smtpAccount()!;
+  const { provider, user, host } = account;
   // The provider only vouches (SPF/DKIM) for mail from the account that signs in, so the From
   // address is always that account; EMAIL_FROM can only change the name shown. A different
   // address here is the most common reason mail lands in spam (Outlook rejects it outright).
   const name = (process.env.EMAIL_FROM ?? "").match(/^\s*"?([^"<]+?)"?\s*</)?.[1]?.trim() || "findMe";
   try {
-    await smtp.sendMail({ from: { name, address: user }, to, subject, html, text, replyTo: replyTo.toLowerCase() === user.toLowerCase() ? undefined : replyTo, headers: headers() });
+    // Port 587 with STARTTLS works for both Outlook.com and Gmail. With Microsoft sign-in the
+    // access token changes every hour, so that connection is made fresh for each email.
+    const transport =
+      "oauth" in account
+        ? nodemailer.createTransport({ host, port: 587, secure: false, requireTLS: true, auth: { type: "OAuth2", user, accessToken: await outlookAccessToken() } })
+        : (smtp ??= nodemailer.createTransport({ host, port: 587, secure: false, requireTLS: true, auth: { user, pass: account.pass } }));
+    await transport.sendMail({ from: { name, address: user }, to, bcc, subject, html, text, replyTo: replyTo.toLowerCase() === user.toLowerCase() ? undefined : replyTo, headers: headers() });
     return true;
   } catch (e) {
     console.error(`[email] ${provider} send failed:`, e);
@@ -103,12 +148,12 @@ async function sendWithSmtp({ to, subject, html, text, replyTo }: Mail) {
   }
 }
 
-async function sendWithResend({ to, subject, html, text, replyTo }: Mail) {
+async function sendWithResend({ to, bcc, subject, html, text, replyTo }: Mail) {
   try {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: process.env.EMAIL_FROM, to, subject, html, text, reply_to: replyTo, headers: headers() }),
+      body: JSON.stringify({ from: process.env.EMAIL_FROM, to, bcc, subject, html, text, reply_to: replyTo, headers: headers() }),
     });
     if (!res.ok) console.error(`[email] Resend error ${res.status}: ${await res.text()}`);
     return res.ok;
