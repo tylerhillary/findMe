@@ -8,14 +8,14 @@ import { teamEmails } from "./team";
 
 const adminEmails = teamEmails;
 
-/** findMe's main admin inbox: always gets admin emails, whatever ADMIN_EMAILS says. */
-const MAIN_ADMIN = "tylerhillary03@gmail.com";
+/** findMe's official inbox: always gets admin emails, whatever ADMIN_EMAILS says. */
+const MAIN_ADMIN = "findmenigeria360@gmail.com";
 
 /** Where admin emails go: the main admin plus everyone in ADMIN_EMAILS (no duplicates). */
 const adminInbox = () => [...new Set([MAIN_ADMIN, ...adminEmails().map((e) => e.toLowerCase())])];
 
 /** Also gets the sign-up emails (new clients and pros, and changed numbers) to call and verify them. Email only: not an admin login. */
-const SIGNUP_INBOX = ["dominicnyong121@gmail.com"];
+const SIGNUP_INBOX = ["findmenigeria360@gmail.com"];
 
 /**
  * Puts an admin email under the bell too, for every admin account (team emails and admin: true),
