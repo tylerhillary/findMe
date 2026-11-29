@@ -820,6 +820,7 @@ export async function deleteAccountAction(idToken: string): Promise<{ error?: st
   await Promise.all([
     del(services().where("userId", "==", uid)),
     del(db().collection("notifications").where("userId", "==", uid)),
+    del(db().collection("works").where("userId", "==", uid)),
     del(reports().where("reporterId", "==", uid)),
     del(blocks().where("blockerId", "==", uid)),
     del(blocks().where("blockedId", "==", uid)),
