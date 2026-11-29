@@ -7,6 +7,8 @@ import { FieldError, Input, Label, Select, Textarea, btn } from "@/components/ui
 
 const TOPICS = [
   { v: "general", l: "General question" },
+  { v: "complaint", l: "Complaint about a job or pro" },
+  { v: "verification", l: "Verification (phone or ID)" },
   { v: "account", l: "Help with my account" },
   { v: "safety", l: "Safety or a scam" },
   { v: "feedback", l: "Feedback or idea" },

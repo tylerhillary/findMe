@@ -1,5 +1,6 @@
 import "server-only";
 import nodemailer from "nodemailer";
+import { SUPPORT_EMAIL } from "./company";
 
 /**
  * Base URL used in links inside emails: NEXT_PUBLIC_APP_URL if set, otherwise the site's live
@@ -23,23 +24,27 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 export const emailConfigured = () =>
   !!((process.env.GMAIL_USER && process.env.GMAIL_APP_PASSWORD) || (process.env.RESEND_API_KEY && process.env.EMAIL_FROM));
 
-export async function sendEmail({ to, subject, html }: { to: string; subject: string; html: string }): Promise<boolean> {
-  if (process.env.GMAIL_USER && process.env.GMAIL_APP_PASSWORD) return sendWithGmail(to, subject, html);
-  if (process.env.RESEND_API_KEY && process.env.EMAIL_FROM) return sendWithResend(to, subject, html);
+/**
+ * Sends one email. Replies go to findMe's official inbox unless `replyTo` says otherwise (a
+ * customer's message to findMe is answered by replying straight to the customer).
+ */
+export async function sendEmail({ to, subject, html, replyTo = SUPPORT_EMAIL }: { to: string; subject: string; html: string; replyTo?: string }): Promise<boolean> {
+  if (process.env.GMAIL_USER && process.env.GMAIL_APP_PASSWORD) return sendWithGmail(to, subject, html, replyTo);
+  if (process.env.RESEND_API_KEY && process.env.EMAIL_FROM) return sendWithResend(to, subject, html, replyTo);
   console.info(`[email] skipped (no email service configured): "${subject}"`);
   return false;
 }
 
 let gmail: nodemailer.Transporter | null = null;
 
-async function sendWithGmail(to: string, subject: string, html: string) {
+async function sendWithGmail(to: string, subject: string, html: string, replyTo: string) {
   const user = process.env.GMAIL_USER!;
   gmail ??= nodemailer.createTransport({
     service: "gmail",
     auth: { user, pass: process.env.GMAIL_APP_PASSWORD!.replace(/\s/g, "") },
   });
   try {
-    await gmail.sendMail({ from: process.env.EMAIL_FROM || `findMe <${user}>`, to, subject, html });
+    await gmail.sendMail({ from: process.env.EMAIL_FROM || `findMe <${user}>`, to, subject, html, replyTo });
     return true;
   } catch (e) {
     console.error("[email] Gmail send failed:", e);
@@ -47,12 +52,12 @@ async function sendWithGmail(to: string, subject: string, html: string) {
   }
 }
 
-async function sendWithResend(to: string, subject: string, html: string) {
+async function sendWithResend(to: string, subject: string, html: string, replyTo: string) {
   try {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: process.env.EMAIL_FROM, to, subject, html }),
+      body: JSON.stringify({ from: process.env.EMAIL_FROM, to, subject, html, reply_to: replyTo }),
     });
     if (!res.ok) console.error(`[email] Resend error ${res.status}: ${await res.text()}`);
     return res.ok;
@@ -73,7 +78,7 @@ export type EmailExtras = {
 
 /** A simple, branded, mobile-friendly email. */
 export function emailLayout({ name, title, body, href, cta, quote, details, footnote }: { name: string; title: string; body: string; href: string; cta: string } & EmailExtras) {
-  const url = href.startsWith("http") ? href : `${APP_URL}${href}`;
+  const url = /^(https?:|mailto:)/.test(href) ? href : `${APP_URL}${href}`;
   const quoteHtml = quote
     ? `<tr><td style="padding:16px 24px 0"><div style="border-left:3px solid #7c3aed;background:#f6f5fb;border-radius:8px;padding:12px 14px;font-size:15px;line-height:1.55;color:#0f0c1d;white-space:pre-wrap">${esc(quote.text)}</div><div style="padding-top:6px;font-size:13px;color:#77738b">from ${esc(quote.from)}</div></td></tr>`
     : "";
@@ -94,6 +99,6 @@ ${quoteHtml}${detailsHtml}
 <tr><td style="padding:20px 24px ${footnote ? "12px" : "24px"}"><a href="${esc(url)}" style="display:inline-block;background:#6230f0;color:#ffffff;text-decoration:none;font-weight:600;font-size:15px;padding:12px 22px;border-radius:999px">${esc(cta)}</a></td></tr>
 ${footHtml}
 </table>
-<p style="max-width:520px;font-size:12px;color:#77738b;line-height:1.5;margin:14px auto 0">You're getting this because you have a findMe account. findMe will never ask for your password, OTP or bank PIN.<br>findMe is brought to you by Radius Technology.</p>
+<p style="max-width:520px;font-size:12px;color:#77738b;line-height:1.5;margin:14px auto 0">Questions, complaints or verification? Reply to this email or write to <a href="mailto:${SUPPORT_EMAIL}" style="color:#6230f0">${SUPPORT_EMAIL}</a>.<br>You're getting this because you have a findMe account. findMe will never ask for your password, OTP or bank PIN.<br>findMe is brought to you by Radius Technology.</p>
 </td></tr></table></body></html>`;
 }

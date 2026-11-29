@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { LiveUpdates } from "@/components/live-updates";
+import { HelpChat } from "@/components/help-chat";
 
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
@@ -39,6 +40,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* Reads the current path, which isn't known ahead of time on pages like /pro/[id]. */}
         <Suspense fallback={null}>
           <LiveUpdates />
+        </Suspense>
+        {/* FAQ bot with hand-off to a findMe agent; reads the path and ?chat=1. */}
+        <Suspense fallback={null}>
+          <HelpChat />
         </Suspense>
       </body>
     </html>

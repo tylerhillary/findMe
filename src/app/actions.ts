@@ -19,7 +19,7 @@ import { MODE_COOKIE, MODE_COOKIE_OPTIONS } from "@/lib/mode";
 import { cleanNin, deleteNinRecords, isNinFormat, verifyNin } from "@/lib/nin";
 import { APP_URL, emailConfigured, emailLayout, sendEmail } from "@/lib/email";
 import { publicName } from "@/lib/names";
-import { emailAdminsNumberToVerify, emailAdminsReport, isAdmin } from "@/lib/admin";
+import { emailAdmins, emailAdminsNumberToVerify, emailAdminsReport, isAdmin } from "@/lib/admin";
 import { clearChat, completeJob } from "@/lib/jobs";
 import { asRateUnit } from "@/lib/price";
 import { createHash } from "node:crypto";
@@ -848,6 +848,24 @@ export async function contactAction(_: FormState, fd: FormData): Promise<FormSta
   if (message.length < 10) fieldErrors.message = "Tell us a bit more (at least 10 characters).";
   if (Object.keys(fieldErrors).length) return { fieldErrors };
   await db().collection("support").add({ name, email, topic, message, userId: user?.id ?? null, status: "open", createdAt: Date.now() } satisfies SupportDoc);
+  // Straight to findMe's official inbox. Replying to the email answers the customer.
+  const TOPIC_NAMES: Record<string, string> = {
+    complaint: "Complaint", verification: "Verification", account: "Account help", safety: "Safety or scam",
+    general: "General question", feedback: "Feedback", partnership: "Partnership or press",
+  };
+  const topicName = TOPIC_NAMES[topic] ?? "Message";
+  after(() =>
+    emailAdmins({
+      subject: `${topicName} from ${name}`,
+      title: `${topicName}: ${name}`,
+      body: `${name} sent findMe a message from the Contact page. Reply to this email to answer them.`,
+      href: `mailto:${email}`,
+      cta: `Reply to ${name.split(" ")[0]}`,
+      details: [["Topic", topicName], ["Email", email], ["Account", user ? "Signed in" : "Not signed in"]],
+      quote: { from: name, text: message },
+      replyTo: email,
+    }).catch((e) => console.error("[findMe] contact email failed:", e)),
+  );
   return { ok: true, message: "Message sent" };
 }
 

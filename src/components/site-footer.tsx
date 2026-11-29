@@ -3,6 +3,7 @@ import { OFFER_SKILLS_HREF, SmartLink } from "./smart-link";
 import { CATEGORIES } from "@/lib/categories";
 import { Logo } from "./ui";
 import { SUPPORT_PHONE, SUPPORT_PHONE_SHOWN, telLink, whatsappLink } from "@/lib/phone";
+import { SUPPORT_EMAIL, supportMailto } from "@/lib/company";
 
 export function SiteFooter() {
   return (
@@ -18,6 +19,10 @@ export function SiteFooter() {
             <a href={telLink(SUPPORT_PHONE)} className="font-semibold tabular-nums text-brand-700 hover:underline">{SUPPORT_PHONE_SHOWN}</a>
             <span className="text-muted"> · </span>
             <a href={whatsappLink(SUPPORT_PHONE)} target="_blank" rel="noreferrer" className="font-semibold text-emerald-700 hover:underline">WhatsApp</a>
+          </p>
+          <p className="mt-1.5 text-[13px] sm:text-sm">
+            <span className="font-semibold text-ink-soft">Customer service:</span>{" "}
+            <a href={supportMailto()} className="break-all font-semibold text-brand-700 hover:underline">{SUPPORT_EMAIL}</a>
           </p>
         </div>
         <FooterCol title="Popular categories" links={CATEGORIES.slice(0, 5).map((c) => ({ href: `/search?category=${c.slug}`, label: c.name }))} />

@@ -22,6 +22,7 @@ import { CancelJobButton, ConfirmDoneButtons, PayButtons, PaystackButton, ProDon
 import { checkPayment, jobIdOf, paystackReady, paystackTestMode } from "@/lib/paystack";
 import { recordPaystackPayment } from "@/lib/broker";
 import { SUPPORT_PHONE, SUPPORT_PHONE_SHOWN, telLink, whatsappLink } from "@/lib/phone";
+import { supportMailto } from "@/lib/company";
 
 export const metadata: Metadata = { title: "Job" };
 
@@ -135,6 +136,8 @@ async function Job({ params, searchParams }: { params: Promise<{ id: string }>; 
         <a href={telLink(SUPPORT_PHONE)} className="font-semibold tabular-nums text-brand-700 hover:underline">{SUPPORT_PHONE_SHOWN}</a>
         <span>·</span>
         <a href={whatsappLink(SUPPORT_PHONE, `Hi findMe, I have a question about my job "${job.title}".`)} target="_blank" rel="noreferrer" className="font-semibold text-emerald-700 hover:underline">WhatsApp</a>
+        <span>·</span>
+        <a href={supportMailto(`Job: ${job.title}`)} className="font-semibold text-brand-700 hover:underline">Email</a>
       </p>
     </div>
   );

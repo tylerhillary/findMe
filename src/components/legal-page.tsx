@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { SiteHeader } from "./site-header";
 import { SiteFooter } from "./site-footer";
+import { SUPPORT_EMAIL, supportMailto } from "@/lib/company";
 
 /** Shared, readable layout for Terms / Privacy. */
 export function LegalPage({ eyebrow, title, updated, intro, sections }: { eyebrow: string; title: string; updated: string; intro: ReactNode; sections: { id: string; title: string; body: ReactNode }[] }) {
@@ -44,7 +45,7 @@ export function LegalPage({ eyebrow, title, updated, intro, sections }: { eyebro
               </section>
             ))}
             <p className="rounded-2xl border border-line bg-white p-4 text-sm text-ink-soft sm:p-5">
-              Questions about this page? <Link href="/contact" className="font-semibold text-brand-700">Contact us</Link> — we&apos;re happy to help.
+              Questions or complaints? Email <a href={supportMailto()} className="break-all font-semibold text-brand-700">{SUPPORT_EMAIL}</a> or <Link href="/contact" className="font-semibold text-brand-700">contact us</Link>. We&apos;re happy to help.
             </p>
           </article>
         </div>

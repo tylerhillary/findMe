@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { CheckCircle2, MessageCircle, PhoneIncoming, X } from "lucide-react";
 import { formatNgPhone } from "@/lib/phone";
+import { SUPPORT_EMAIL, supportMailto } from "@/lib/company";
 
 const DISMISS_KEY = "findme:expect-call-dismissed";
 
@@ -56,6 +57,9 @@ export function ExpectCallCard({ phone, code, isPro, whatsappHref }: { phone: st
                   <MessageCircle className="size-4" /> Verify on WhatsApp
                 </a>
               )}
+              <p className="mt-2 text-xs text-muted">
+                Problems verifying? Email <a href={supportMailto(`Verification: ${code}`)} className="break-all font-semibold text-brand-700 hover:underline">{SUPPORT_EMAIL}</a> with your code.
+              </p>
             </div>
             <div className="shrink-0 rounded-2xl bg-canvas px-4 py-3 text-center">
               <p className="text-[11px] font-bold uppercase tracking-wider text-muted">Your code</p>

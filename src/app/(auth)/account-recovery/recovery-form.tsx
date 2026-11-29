@@ -8,6 +8,7 @@ import { requestRecoveryAction, type RecoveryState } from "@/app/recovery-action
 import { FieldError, Input, Label, Textarea, btn } from "@/components/ui";
 import { PhoneInput } from "@/components/phone-input";
 import { FadeIn } from "@/components/motion";
+import { SUPPORT_EMAIL, supportMailto } from "@/lib/company";
 
 export function RecoveryForm() {
   const [state, action, pending] = useActionState<RecoveryState, FormData>(requestRecoveryAction, {});
@@ -64,7 +65,10 @@ export function RecoveryForm() {
           <button disabled={pending} className={btn("primary", "lg", "w-full")}>
             {pending ? <Loader2 className="size-5 animate-spin" /> : "Ask findMe to call me"}
           </button>
-          <p className="text-center text-xs text-muted">We&apos;ll never ask for your password on the phone.</p>
+          <p className="text-center text-xs text-muted">
+            We&apos;ll never ask for your password on the phone. Stuck? Email{" "}
+            <a href={supportMailto("Account recovery")} className="break-all font-semibold text-brand-700">{SUPPORT_EMAIL}</a>.
+          </p>
         </form>
       </FadeIn>
     </div>

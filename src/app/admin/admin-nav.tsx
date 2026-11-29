@@ -4,6 +4,7 @@ import { cn } from "@/components/ui";
 const TABS = [
   { href: "/admin/jobs", label: "Jobs" },
   { href: "/admin/numbers", label: "Numbers" },
+  { href: "/admin/support", label: "Support" },
   { href: "/admin/reports", label: "Reports" },
   { href: "/admin/verifications", label: "Phone verifications" },
   { href: "/admin/recovery", label: "Account recovery" },

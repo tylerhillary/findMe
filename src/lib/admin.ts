@@ -5,17 +5,18 @@ import type { NotificationDoc, UserDoc } from "./schema";
 import { emailLayout, sendEmail } from "./email";
 import { formatNgPhone } from "./phone";
 import { teamEmails } from "./team";
+import { SUPPORT_EMAIL } from "./company";
 
 const adminEmails = teamEmails;
 
 /** findMe's official inbox: always gets admin emails, whatever ADMIN_EMAILS says. */
-const MAIN_ADMIN = "findmenigeria360@gmail.com";
+const MAIN_ADMIN = SUPPORT_EMAIL;
 
 /** Where admin emails go: the main admin plus everyone in ADMIN_EMAILS (no duplicates). */
 const adminInbox = () => [...new Set([MAIN_ADMIN, ...adminEmails().map((e) => e.toLowerCase())])];
 
 /** Also gets the sign-up emails (new clients and pros, and changed numbers) to call and verify them. Email only: not an admin login. */
-const SIGNUP_INBOX = ["findmenigeria360@gmail.com"];
+const SIGNUP_INBOX = [SUPPORT_EMAIL];
 
 /**
  * Puts an admin email under the bell too, for every admin account (team emails and admin: true),
@@ -113,10 +114,10 @@ export async function emailAdminsReport(r: { reportedName: string; reportedRole:
 }
 
 /** A general email to the admins, e.g. a new job request or a payment to check. */
-export async function emailAdmins(m: { subject: string; title: string; body: string; href: string; cta: string; details?: [string, string][]; quote?: { from: string; text: string } }) {
+export async function emailAdmins(m: { subject: string; title: string; body: string; href: string; cta: string; details?: [string, string][]; quote?: { from: string; text: string }; replyTo?: string }) {
   const html = emailLayout({ name: "", title: m.title, body: m.body, href: m.href, cta: m.cta, details: m.details, quote: m.quote });
   await Promise.all([
-    ...adminInbox().map((to) => sendEmail({ to, subject: m.subject, html })),
+    ...adminInbox().map((to) => sendEmail({ to, subject: m.subject, html, replyTo: m.replyTo })),
     notifyAdminsInApp(m.title, m.body, m.href).catch(() => {}),
   ]);
 }
