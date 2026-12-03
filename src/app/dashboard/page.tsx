@@ -573,7 +573,7 @@ function ServicesPanel({ services }: { services: MyService[] }) {
 }
 
 function ExplorePanel() {
-  const picks = ["home", "events", "beauty", "education", "auto", "tech"].map((slug) => CATEGORIES.find((c) => c.slug === slug)).filter((c) => !!c);
+  const picks = ["home", "food", "fashion", "beauty", "education", "events"].map((slug) => CATEGORIES.find((c) => c.slug === slug)).filter((c) => !!c);
   const list = picks.length >= 4 ? picks : CATEGORIES.slice(0, 6);
   return (
     <Panel title="Popular on findMe" action={<PanelLink href="/search">Browse all</PanelLink>}>

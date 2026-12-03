@@ -20,11 +20,13 @@ import { EMPTY_PLACE, PlaceInput, type PlaceValue } from "@/components/place-inp
 const SUGGESTIONS: Record<string, string[]> = {
   home: ["Plumbing", "Electrical Wiring", "Painting", "Tiling", "AC Repair", "Solar Installation", "Generator Repair", "House Cleaning", "Fumigation"],
   tech: ["Website Development", "React", "Python", "Laptop Repair", "Phone Repair", "Network Setup", "Data Analysis"],
-  creative: ["Graphic Design", "Logo Design", "Photography", "Video Editing", "Beat Production", "Copywriting", "Translation"],
+  fashion: ["Tailoring", "Ankara Styles", "Aso-ebi", "Agbada", "Shoemaking", "Graphic Design", "Logo Design", "Branding"],
+  beauty: ["Makeup", "Hair Braiding", "Barbing", "Nails", "Gele Tying", "Personal Training", "Massage"],
+  events: ["Event Planning", "Event Decoration", "DJ", "MC", "Canopy Rental", "Short-let Apartment"],
+  food: ["Private Chef", "Event Catering", "Small Chops", "Cake Baking", "Nigerian Soups", "Meal Prep"],
+  creative: ["Photography", "Video Editing", "Drone Footage", "Beat Production", "Copywriting", "Translation"],
   business: ["Bookkeeping", "Tax Filing", "Business Plans", "Social Media Marketing", "SEO", "Sales"],
   education: ["Mathematics", "English", "JAMB Preparation", "WAEC Preparation", "Coding for Kids", "Music Lessons"],
-  beauty: ["Makeup", "Hair Braiding", "Barbing", "Tailoring", "Aso-ebi", "Personal Training", "Massage"],
-  events: ["Event Planning", "Event Decoration", "DJ", "MC", "Event Catering", "Small Chops", "Cake Baking", "Canopy Rental"],
   auto: ["Car Diagnostics", "Car Servicing", "Panel Beating", "Vulcanizing", "Dispatch Delivery", "Moving & Haulage"],
 };
 

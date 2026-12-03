@@ -1,7 +1,7 @@
-import { Briefcase, Car, Code2, GraduationCap, Home, Palette, PartyPopper, Scissors, type LucideProps } from "lucide-react";
+import { Briefcase, Camera, Car, ChefHat, Code2, GraduationCap, Home, PartyPopper, Shirt, Sparkles, type LucideProps } from "lucide-react";
 import { CATEGORIES, normalizeCategory } from "@/lib/categories";
 
-const ICONS = { Briefcase, Car, Code2, GraduationCap, Home, Palette, PartyPopper, Scissors };
+const ICONS = { Briefcase, Camera, Car, ChefHat, Code2, GraduationCap, Home, PartyPopper, Shirt, Sparkles };
 
 export function CategoryIcon({ slug, ...props }: { slug: string } & LucideProps) {
   const s = normalizeCategory(slug);

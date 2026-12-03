@@ -8,7 +8,7 @@ import { HeroVisual } from "@/components/hero-visual";
 import { ProviderCard, ProviderCardSkeleton } from "@/components/provider-card";
 import { CategoryIcon } from "@/components/category-icon";
 import { FadeIn, Reveal, Stagger, StaggerItem } from "@/components/motion";
-import { Avatar, btn, cn } from "@/components/ui";
+import { btn, cn } from "@/components/ui";
 import { CATEGORIES } from "@/lib/categories";
 import { getFeaturedProviders, getPlatformStats } from "@/lib/queries";
 
@@ -226,31 +226,7 @@ export default function Home() {
 
         {/* TEAM */}
         <section id="team" className="mx-auto max-w-7xl scroll-mt-14 px-4 pb-12 sm:scroll-mt-16 sm:px-6 sm:pb-20 lg:px-8">
-          <SectionHeading eyebrow="The team" title="Who's behind findMe" sub="findMe is brought to you by Radius Technology, built in Nigeria for Nigeria." />
-          <Reveal className="card mx-auto flex max-w-4xl flex-col gap-5 p-5 sm:flex-row sm:gap-8 sm:p-8">
-            <div className="flex shrink-0 items-center gap-4 sm:w-56 sm:flex-col sm:items-start">
-              <Avatar name="Hillary Tyler" size={88} />
-              <div>
-                <p className="text-lg font-extrabold">Hillary Tyler</p>
-                <p className="text-sm font-semibold text-brand-700">Founder &amp; CEO</p>
-                <p className="text-xs text-muted">Radius Technology</p>
-              </div>
-            </div>
-            {/* TODO(founder): replace with Hillary's own background, experience and story. */}
-            <div className="space-y-3 text-[15px] leading-relaxed text-ink-soft sm:text-base">
-              <p>
-                Finding a reliable tailor, electrician or tutor in Nigeria still depends on word of mouth. Skilled people lose work because
-                the right clients never hear about them.
-              </p>
-              <p>
-                Hillary founded findMe to fix that: tell findMe what you need, and we send a trusted pro, hold the payment until the job is done, and
-                keep reviews from real completed work. Hillary leads the product end to end.
-              </p>
-              <p className="text-sm">
-                Questions or partnerships? <Link href="/contact" className="font-semibold text-brand-700 hover:underline">Contact us</Link>.
-              </p>
-            </div>
-          </Reveal>
+          <SectionHeading eyebrow="The team" title="Brought to you by Radius Technology" sub="Built in Nigeria, for Nigeria." />
         </section>
 
         {/* CTA */}
@@ -296,7 +272,7 @@ async function CategoriesWithCounts() {
 
 function CategoryGrid({ counts }: { counts: Map<string, number> | null }) {
   return (
-    <Stagger className="grid grid-cols-2 gap-2 sm:gap-4 lg:grid-cols-4">
+    <Stagger className="grid grid-cols-2 gap-2 sm:gap-4 lg:grid-cols-5">
       {CATEGORIES.map((c) => (
         <StaggerItem key={c.slug}>
           <Link

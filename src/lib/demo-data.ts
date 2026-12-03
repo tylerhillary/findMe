@@ -27,7 +27,7 @@ export const PROS: SeedPro[] = [
     headline: "Brand & UI designer for ambitious Nigerian startups",
     bio: "Eight years shaping identities and product interfaces for fintechs, restaurants and fashion brands across Lagos. I turn fuzzy ideas into clear, memorable brands people love.",
     location: "Lekki, Lagos",
-    category: "creative",
+    category: "fashion",
     rate: 15000,
     skills: [["Logo Design", "Expert"], ["UI Design", "Expert"], ["Figma", "Expert"], ["Brand Strategy", "Intermediate"]],
     services: [
@@ -226,7 +226,7 @@ export const PROS: SeedPro[] = [
     headline: "Fashion designer & tailor — native and corporate wear",
     bio: "Agbada, kaftans, ankara gowns and sharp corporate suits, cut to fit. Aso-ebi orders for families and bridal trains welcome.",
     location: "Onitsha, Anambra",
-    category: "beauty",
+    category: "fashion",
     rate: 0,
     skills: [["Tailoring", "Expert"], ["Ankara Styles", "Expert"], ["Aso-ebi", "Expert"], ["Agbada", "Intermediate"]],
     services: [
@@ -281,7 +281,7 @@ export const PROS: SeedPro[] = [
     headline: "Caterer — small chops, jollof & event catering",
     bio: "Party jollof that people talk about. Small chops, cakes and full event catering for 20 to 500 guests.",
     location: "Jos, Plateau",
-    category: "events",
+    category: "food",
     showPhone: true,
     rate: 0,
     skills: [["Event Catering", "Expert"], ["Small Chops", "Expert"], ["Cake Baking", "Intermediate"]],
@@ -295,7 +295,7 @@ export const PROS: SeedPro[] = [
     headline: "Private chef · dinners, meal prep & Nigerian fusion",
     bio: "Trained chef who cooks in your home. Intimate dinners, weekly meal prep for busy families, and Nigerian classics with a modern twist.",
     location: "Victoria Island, Lagos",
-    category: "events",
+    category: "food",
     rate: 15000,
     skills: [["Private Chef", "Expert"], ["Meal Prep", "Expert"], ["Nigerian Cuisine", "Expert"], ["Continental Cuisine", "Intermediate"]],
     services: [
@@ -308,7 +308,7 @@ export const PROS: SeedPro[] = [
     headline: "Home cook — native soups, stews & office lunches",
     bio: "Egusi, ogbono, afang, banga and more, cooked fresh the way mama makes it. Soups in bulk for your freezer, or daily lunch for your office.",
     location: "Wuse, FCT Abuja",
-    category: "events",
+    category: "food",
     rate: 0,
     skills: [["Nigerian Soups", "Expert"], ["Home Cooking", "Expert"], ["Office Lunch Catering", "Intermediate"]],
     services: [
@@ -321,7 +321,7 @@ export const PROS: SeedPro[] = [
     headline: "Cake baker — birthdays, weddings & chops boxes",
     bio: "Beautiful cakes that taste even better. Fondant and buttercream designs, wedding cakes and party packs across Port Harcourt.",
     location: "GRA, Port Harcourt",
-    category: "events",
+    category: "food",
     rate: 0,
     showPhone: true,
     skills: [["Cake Baking", "Expert"], ["Wedding Cakes", "Expert"], ["Small Chops", "Intermediate"]],
