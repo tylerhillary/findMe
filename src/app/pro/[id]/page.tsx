@@ -8,7 +8,7 @@ import { VerifiedPicker } from "./verified-picker";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AlertTriangle, ArrowLeft, CalendarDays, Clock, Flag, MapPin, MessageSquareQuote, Trophy } from "lucide-react";
+import { AlertTriangle, ArrowLeft, ArrowRight, ShoppingBag, CalendarDays, Clock, Flag, MapPin, MessageSquareQuote, Trophy } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { CategoryIcon } from "@/components/category-icon";
@@ -17,6 +17,7 @@ import { Avatar, Rating, Stars, cn, formatMoney, timeAgo } from "@/components/ui
 import { getCurrentUser } from "@/lib/auth";
 import { FarAwayCheck } from "@/components/far-away-check";
 import { getWorkPhotos } from "@/lib/works";
+import { getCatalogue } from "@/lib/catalogue";
 import { WorkGallery } from "./work-gallery";
 import { shownName } from "@/lib/names";
 import { categoryName } from "@/lib/categories";
@@ -48,7 +49,7 @@ async function Profile({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const p = await getProviderProfile(id);
   if (!p) notFound();
-  const [now, works] = await Promise.all([getNow(), getWorkPhotos(p.id)]);
+  const [now, works, catalogue] = await Promise.all([getNow(), getWorkPhotos(p.id), getCatalogue(p.id)]);
 
   const levelPct = { Beginner: 33, Intermediate: 66, Expert: 100 } as Record<string, number>;
   const dist = [5, 4, 3, 2, 1].map((s) => ({ s, n: p.reviews.filter((r) => r.rating === s).length }));
@@ -182,6 +183,33 @@ async function Profile({ params }: { params: Promise<{ id: string }> }) {
             </Stagger>
             {p.services.length === 0 && <p className="card mt-3 rounded-2xl p-4 text-sm text-muted sm:mt-5 sm:rounded-[1.25rem] sm:p-6">No fixed services yet. Send a custom request instead.</p>}
           </section>
+
+          {catalogue.length > 0 && (
+            <section id="catalogue" className="mt-7 scroll-mt-24 sm:mt-10">
+              <div className="flex items-baseline justify-between gap-3">
+                <h2 className="flex items-center gap-2 text-lg font-extrabold tracking-tight sm:text-2xl"><ShoppingBag className="size-5 text-brand-600 sm:size-6" /> Catalogue</h2>
+                <p className="text-sm text-muted">{catalogue.length} item{catalogue.length === 1 ? "" : "s"}</p>
+              </div>
+              <ul className="mt-3 grid grid-cols-2 gap-2 sm:mt-5 sm:grid-cols-3 sm:gap-4">
+                {catalogue.map((it) => (
+                  <li key={it.id} className="group card flex flex-col overflow-hidden rounded-2xl transition-all duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-lift sm:rounded-[1.25rem]">
+                    <div className="aspect-square overflow-hidden bg-zinc-100">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={it.url} alt={it.name} loading="lazy" className="size-full object-cover transition duration-300 group-hover:scale-[1.03]" />
+                    </div>
+                    <div className="flex flex-1 flex-col p-3 sm:p-4">
+                      <h3 className="line-clamp-2 text-[13px] font-semibold leading-snug sm:text-[15px]">{it.name}</h3>
+                      {it.description && <p className="mt-0.5 line-clamp-2 text-xs text-muted">{it.description}</p>}
+                      <p className="mt-auto pt-2 text-base font-extrabold sm:text-lg">{formatMoney(it.price)}</p>
+                      <Link href={`/request?pro=${encodeURIComponent(p.id)}&item=${encodeURIComponent(it.id)}`} className="mt-2 inline-flex items-center justify-center gap-1 rounded-xl bg-brand-50 px-3 py-2 text-xs font-bold text-brand-700 transition hover:bg-brand-100 sm:text-sm">
+                        Order <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+                      </Link>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           {works.length > 0 && (
             <section className="mt-7 sm:mt-10">

@@ -4,7 +4,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { refresh, updateTag } from "next/cache";
 import { MIN_BIO } from "@/lib/bio";
-import { MAX_WORK_PHOTOS, MAX_WORK_PHOTO_CHARS } from "@/lib/work-limits";
+import { MAX_CATALOGUE_ITEMS, MAX_CATALOGUE_PRICE, MAX_WORK_PHOTOS, MAX_WORK_PHOTO_CHARS } from "@/lib/work-limits";
 import { readPlace } from "@/lib/lgas";
 import { after } from "next/server";
 import { FieldValue } from "firebase-admin/firestore";
@@ -281,6 +281,39 @@ export async function deleteWorkPhotoAction(id: string): Promise<{ ok?: true; er
   const ref = db().collection("works").doc(String(id ?? "").slice(0, 128));
   const w = (await ref.get()).data() as { userId?: string } | undefined;
   if (!w || w.userId !== user.id) return { error: "That photo is already gone." };
+  await ref.delete();
+  refresh();
+  return { ok: true };
+}
+
+/** Adds an item to the pro's catalogue: a photo (already shrunk in the browser), its name and price. */
+export async function addCatalogueItemAction(input: { image: string; name: string; price: number; description?: string }): Promise<{ ok?: true; error?: string; fieldErrors?: Record<string, string> }> {
+  const user = await requireUser();
+  if (user.role !== "provider") return { error: "Turn on your pro profile to list what you sell." };
+  const image = String(input?.image ?? "");
+  const name = String(input?.name ?? "").trim().slice(0, 80);
+  const description = String(input?.description ?? "").trim().slice(0, 200);
+  const price = Math.round(Number(input?.price));
+  const fieldErrors: Record<string, string> = {};
+  if (name.length < 2) fieldErrors.name = "Give the item a name.";
+  if (!Number.isFinite(price) || price <= 0) fieldErrors.price = "Enter a price in naira.";
+  else if (price > MAX_CATALOGUE_PRICE) fieldErrors.price = "That price is too high.";
+  if (!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(image) || image.length > MAX_WORK_PHOTO_CHARS) fieldErrors.photo = "That photo is too large. Try another one.";
+  if (Object.keys(fieldErrors).length) return { fieldErrors };
+  const items = db().collection("catalogue");
+  const count = (await items.where("userId", "==", user.id).count().get()).data().count;
+  if (count >= MAX_CATALOGUE_ITEMS) return { error: `You can list up to ${MAX_CATALOGUE_ITEMS} items. Remove one to add another.` };
+  await items.add({ userId: user.id, image, name, price, description, createdAt: Date.now() });
+  refresh();
+  return { ok: true };
+}
+
+/** Removes one of the pro's own catalogue items. */
+export async function deleteCatalogueItemAction(id: string): Promise<{ ok?: true; error?: string }> {
+  const user = await requireUser();
+  const ref = db().collection("catalogue").doc(String(id ?? "").slice(0, 128));
+  const c = (await ref.get()).data() as { userId?: string } | undefined;
+  if (!c || c.userId !== user.id) return { error: "That item is already gone." };
   await ref.delete();
   refresh();
   return { ok: true };
@@ -821,6 +854,7 @@ export async function deleteAccountAction(idToken: string): Promise<{ error?: st
     del(services().where("userId", "==", uid)),
     del(db().collection("notifications").where("userId", "==", uid)),
     del(db().collection("works").where("userId", "==", uid)),
+    del(db().collection("catalogue").where("userId", "==", uid)),
     del(reports().where("reporterId", "==", uid)),
     del(blocks().where("blockerId", "==", uid)),
     del(blocks().where("blockedId", "==", uid)),

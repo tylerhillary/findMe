@@ -18,7 +18,7 @@ export type PickedPro = {
   rating: number;
   reviewCount: number;
   price: number;
-  unit: "hour" | "job";
+  unit: "hour" | "job" | "item";
   serviceTitle: string;
 };
 
@@ -51,7 +51,7 @@ export function RequestForm({ pro, defaults, againOf }: { pro: PickedPro | null;
           {pro.price > 0 && (
             <div className="shrink-0 text-right">
               <p className="text-lg font-extrabold">{formatMoney(pro.price)}</p>
-              <p className="text-xs text-muted">{pro.unit === "hour" ? "per hour" : "per job"}</p>
+              <p className="text-xs text-muted">{pro.unit === "hour" ? "per hour" : pro.unit === "item" ? "item price" : "per job"}</p>
             </div>
           )}
         </div>
