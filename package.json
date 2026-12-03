@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "seed": "node --experimental-strip-types --no-warnings scripts/seed-firebase.mts"
+    "seed": "node --experimental-strip-types --no-warnings scripts/seed-firebase.mts",
+    "migrate:categories": "node --experimental-strip-types --no-warnings scripts/migrate-categories.mts"
   },
   "dependencies": {
     "@vercel/functions": "^3.11.3",

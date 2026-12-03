@@ -16,17 +16,17 @@ export const PROFESSIONS: { name: string; category: CategorySlug; aliases?: stri
   { name: "Nanny", category: "home", aliases: ["babysitter", "childcare", "housemaid"] },
   { name: "Interior decorator", category: "home", aliases: ["interior", "decor", "curtains"] },
   // Repairs & tech
-  { name: "AC repair technician", category: "repairs", aliases: ["air conditioner", "ac", "fridge", "refrigerator", "freezer"] },
-  { name: "Phone repairer", category: "repairs", aliases: ["phone", "screen", "iphone", "android"] },
-  { name: "Laptop repairer", category: "repairs", aliases: ["laptop", "computer", "pc"] },
-  { name: "Welder", category: "repairs", aliases: ["welding", "gate", "iron"] },
-  { name: "TV & appliance repairer", category: "repairs", aliases: ["tv", "television", "washing machine", "appliance", "microwave"] },
-  { name: "CCTV installer", category: "repairs", aliases: ["cctv", "camera", "security camera"] },
-  { name: "IT support", category: "repairs", aliases: ["network", "wifi", "router", "printer"] },
+  { name: "AC repair technician", category: "home", aliases: ["air conditioner", "ac", "fridge", "refrigerator", "freezer"] },
+  { name: "Phone repairer", category: "tech", aliases: ["phone", "screen", "iphone", "android"] },
+  { name: "Laptop repairer", category: "tech", aliases: ["laptop", "computer", "pc"] },
+  { name: "Welder", category: "home", aliases: ["welding", "gate", "iron"] },
+  { name: "TV & appliance repairer", category: "home", aliases: ["tv", "television", "washing machine", "appliance", "microwave"] },
+  { name: "CCTV installer", category: "home", aliases: ["cctv", "camera", "security camera"] },
+  { name: "IT support", category: "tech", aliases: ["network", "wifi", "router", "printer"] },
   // Power
-  { name: "Generator repairer", category: "power", aliases: ["generator", "gen", "mikano"] },
-  { name: "Solar installer", category: "power", aliases: ["solar", "solar panel", "battery"] },
-  { name: "Inverter technician", category: "power", aliases: ["inverter", "ups"] },
+  { name: "Generator repairer", category: "home", aliases: ["generator", "gen", "mikano"] },
+  { name: "Solar installer", category: "home", aliases: ["solar", "solar panel", "battery"] },
+  { name: "Inverter technician", category: "home", aliases: ["inverter", "ups"] },
   // Auto
   { name: "Mechanic", category: "auto", aliases: ["car repair", "engine", "car"] },
   { name: "Auto electrician", category: "auto", aliases: ["car wiring", "car ac"] },
@@ -34,69 +34,69 @@ export const PROFESSIONS: { name: string; category: CategorySlug; aliases?: stri
   { name: "Vulcanizer", category: "auto", aliases: ["tyre", "tire", "puncture"] },
   { name: "Car wash", category: "auto", aliases: ["detailing", "car cleaning"] },
   // Logistics
-  { name: "Dispatch rider", category: "logistics", aliases: ["delivery", "dispatch", "courier", "errand"] },
-  { name: "Driver", category: "logistics", aliases: ["chauffeur", "private driver"] },
-  { name: "Mover", category: "logistics", aliases: ["moving", "relocation", "packing", "truck"] },
+  { name: "Dispatch rider", category: "auto", aliases: ["delivery", "dispatch", "courier", "errand"] },
+  { name: "Driver", category: "auto", aliases: ["chauffeur", "private driver"] },
+  { name: "Mover", category: "auto", aliases: ["moving", "relocation", "packing", "truck"] },
   // Fashion
-  { name: "Tailor", category: "fashion", aliases: ["sewing", "aso-ebi", "aso ebi", "native", "agbada", "alterations"] },
-  { name: "Fashion designer", category: "fashion", aliases: ["fashion", "dress", "bridal"] },
-  { name: "Shoemaker", category: "fashion", aliases: ["cobbler", "shoes", "sandals"] },
+  { name: "Tailor", category: "beauty", aliases: ["sewing", "aso-ebi", "aso ebi", "native", "agbada", "alterations"] },
+  { name: "Fashion designer", category: "beauty", aliases: ["fashion", "dress", "bridal"] },
+  { name: "Shoemaker", category: "beauty", aliases: ["cobbler", "shoes", "sandals"] },
   // Events & beauty
-  { name: "Makeup artist", category: "events", aliases: ["makeup", "mua", "bridal makeup"] },
-  { name: "Hairstylist", category: "events", aliases: ["hair", "braids", "wig", "salon"] },
-  { name: "Barber", category: "events", aliases: ["haircut", "barbing"] },
-  { name: "Nail technician", category: "events", aliases: ["nails", "manicure", "pedicure"] },
+  { name: "Makeup artist", category: "beauty", aliases: ["makeup", "mua", "bridal makeup"] },
+  { name: "Hairstylist", category: "beauty", aliases: ["hair", "braids", "wig", "salon"] },
+  { name: "Barber", category: "beauty", aliases: ["haircut", "barbing"] },
+  { name: "Nail technician", category: "beauty", aliases: ["nails", "manicure", "pedicure"] },
   { name: "Event planner", category: "events", aliases: ["wedding planner", "party", "event"] },
   { name: "Decorator", category: "events", aliases: ["event decor", "balloon", "decoration"] },
   { name: "MC", category: "events", aliases: ["master of ceremony", "compere", "hype man"] },
-  { name: "Gele tier", category: "events", aliases: ["gele", "headtie"] },
+  { name: "Gele tier", category: "beauty", aliases: ["gele", "headtie"] },
   // Photo & video, music
-  { name: "Photographer", category: "photo", aliases: ["photography", "photoshoot", "pictures"] },
-  { name: "Videographer", category: "photo", aliases: ["video", "cinematographer", "drone"] },
-  { name: "Video editor", category: "photo", aliases: ["editing", "reels"] },
-  { name: "DJ", category: "music", aliases: ["disc jockey", "sound"] },
-  { name: "Music teacher", category: "music", aliases: ["piano", "guitar", "keyboard", "drums", "saxophone"] },
-  { name: "Music producer", category: "music", aliases: ["beat", "recording", "mixing", "studio"] },
+  { name: "Photographer", category: "creative", aliases: ["photography", "photoshoot", "pictures"] },
+  { name: "Videographer", category: "creative", aliases: ["video", "cinematographer", "drone"] },
+  { name: "Video editor", category: "creative", aliases: ["editing", "reels"] },
+  { name: "DJ", category: "creative", aliases: ["disc jockey", "sound"] },
+  { name: "Music teacher", category: "creative", aliases: ["piano", "guitar", "keyboard", "drums", "saxophone"] },
+  { name: "Music producer", category: "creative", aliases: ["beat", "recording", "mixing", "studio"] },
   // Design, development, writing, marketing
-  { name: "Graphic designer", category: "design", aliases: ["graphics", "flyer", "poster", "branding"] },
-  { name: "Logo designer", category: "design", aliases: ["logo"] },
-  { name: "UI/UX designer", category: "design", aliases: ["ui", "ux", "figma", "product designer"] },
-  { name: "Web developer", category: "development", aliases: ["website", "web design", "wordpress", "frontend", "backend"] },
-  { name: "App developer", category: "development", aliases: ["mobile app", "android app", "ios app", "flutter"] },
-  { name: "Software developer", category: "development", aliases: ["programmer", "coder", "software engineer"] },
-  { name: "Data analyst", category: "development", aliases: ["data", "excel", "power bi", "analytics"] },
-  { name: "Content writer", category: "writing", aliases: ["writer", "blog", "articles", "ghostwriter"] },
-  { name: "Copywriter", category: "writing", aliases: ["copy", "ad copy"] },
-  { name: "Translator", category: "writing", aliases: ["translation", "yoruba", "igbo", "hausa", "french"] },
-  { name: "CV writer", category: "writing", aliases: ["cv", "resume", "cover letter"] },
-  { name: "Social media manager", category: "marketing", aliases: ["social media", "instagram", "tiktok", "content creator"] },
-  { name: "Digital marketer", category: "marketing", aliases: ["marketing", "ads", "seo", "facebook ads"] },
-  { name: "Sales agent", category: "marketing", aliases: ["sales", "marketer"] },
+  { name: "Graphic designer", category: "creative", aliases: ["graphics", "flyer", "poster", "branding"] },
+  { name: "Logo designer", category: "creative", aliases: ["logo"] },
+  { name: "UI/UX designer", category: "creative", aliases: ["ui", "ux", "figma", "product designer"] },
+  { name: "Web developer", category: "tech", aliases: ["website", "web design", "wordpress", "frontend", "backend"] },
+  { name: "App developer", category: "tech", aliases: ["mobile app", "android app", "ios app", "flutter"] },
+  { name: "Software developer", category: "tech", aliases: ["programmer", "coder", "software engineer"] },
+  { name: "Data analyst", category: "tech", aliases: ["data", "excel", "power bi", "analytics"] },
+  { name: "Content writer", category: "creative", aliases: ["writer", "blog", "articles", "ghostwriter"] },
+  { name: "Copywriter", category: "creative", aliases: ["copy", "ad copy"] },
+  { name: "Translator", category: "creative", aliases: ["translation", "yoruba", "igbo", "hausa", "french"] },
+  { name: "CV writer", category: "creative", aliases: ["cv", "resume", "cover letter"] },
+  { name: "Social media manager", category: "business", aliases: ["social media", "instagram", "tiktok", "content creator"] },
+  { name: "Digital marketer", category: "business", aliases: ["marketing", "ads", "seo", "facebook ads"] },
+  { name: "Sales agent", category: "business", aliases: ["sales", "marketer"] },
   // Tutoring, business, wellness
-  { name: "Home tutor", category: "tutoring", aliases: ["lesson teacher", "tutor", "teacher", "lessons"] },
-  { name: "JAMB tutor", category: "tutoring", aliases: ["jamb", "waec", "neco", "utme", "exam prep"] },
-  { name: "Maths tutor", category: "tutoring", aliases: ["math", "mathematics", "further maths"] },
-  { name: "English tutor", category: "tutoring", aliases: ["english", "ielts", "toefl"] },
+  { name: "Home tutor", category: "education", aliases: ["lesson teacher", "tutor", "teacher", "lessons"] },
+  { name: "JAMB tutor", category: "education", aliases: ["jamb", "waec", "neco", "utme", "exam prep"] },
+  { name: "Maths tutor", category: "education", aliases: ["math", "mathematics", "further maths"] },
+  { name: "English tutor", category: "education", aliases: ["english", "ielts", "toefl"] },
   { name: "Accountant", category: "business", aliases: ["accounting", "bookkeeping", "bookkeeper", "audit"] },
   { name: "Tax consultant", category: "business", aliases: ["tax", "firs", "tin"] },
   { name: "Business registration agent", category: "business", aliases: ["cac", "business name", "registration"] },
-  { name: "Fitness trainer", category: "wellness", aliases: ["gym", "personal trainer", "workout", "fitness"] },
-  { name: "Massage therapist", category: "wellness", aliases: ["massage", "spa"] },
-  { name: "Caregiver", category: "wellness", aliases: ["nurse", "elderly care", "home care"] },
-  { name: "Nutritionist", category: "wellness", aliases: ["diet", "dietitian", "meal plan"] },
+  { name: "Fitness trainer", category: "beauty", aliases: ["gym", "personal trainer", "workout", "fitness"] },
+  { name: "Massage therapist", category: "beauty", aliases: ["massage", "spa"] },
+  { name: "Caregiver", category: "beauty", aliases: ["nurse", "elderly care", "home care"] },
+  { name: "Nutritionist", category: "beauty", aliases: ["diet", "dietitian", "meal plan"] },
   // Food, cleaning, hospitality, rentals
-  { name: "Caterer", category: "food", aliases: ["catering", "jollof", "party food"] },
-  { name: "Chef", category: "food", aliases: ["private chef", "cook", "cooking"] },
-  { name: "Baker", category: "food", aliases: ["cake", "cakes", "pastry", "bread"] },
-  { name: "Small chops", category: "food", aliases: ["puff puff", "samosa", "finger food"] },
-  { name: "Cleaner", category: "cleaning", aliases: ["cleaning", "house cleaning", "deep cleaning", "post construction"] },
-  { name: "Laundry", category: "cleaning", aliases: ["dry cleaning", "washing", "ironing"] },
-  { name: "Fumigator", category: "cleaning", aliases: ["pest control", "fumigation", "termite", "cockroach"] },
-  { name: "Short-let host", category: "hospitality", aliases: ["shortlet", "apartment", "airbnb", "lodge"] },
-  { name: "Hotel", category: "hospitality", aliases: ["hotel room", "guest house"] },
-  { name: "Car rental", category: "rentals", aliases: ["car hire", "rent a car", "bus hire"] },
-  { name: "Canopy & chairs rental", category: "rentals", aliases: ["canopy", "chairs", "tables", "tent"] },
-  { name: "Equipment rental", category: "rentals", aliases: ["generator rental", "sound system rental", "projector"] },
+  { name: "Caterer", category: "events", aliases: ["catering", "jollof", "party food"] },
+  { name: "Chef", category: "events", aliases: ["private chef", "cook", "cooking"] },
+  { name: "Baker", category: "events", aliases: ["cake", "cakes", "pastry", "bread"] },
+  { name: "Small chops", category: "events", aliases: ["puff puff", "samosa", "finger food"] },
+  { name: "Cleaner", category: "home", aliases: ["cleaning", "house cleaning", "deep cleaning", "post construction"] },
+  { name: "Laundry", category: "home", aliases: ["dry cleaning", "washing", "ironing"] },
+  { name: "Fumigator", category: "home", aliases: ["pest control", "fumigation", "termite", "cockroach"] },
+  { name: "Short-let host", category: "events", aliases: ["shortlet", "apartment", "airbnb", "lodge"] },
+  { name: "Hotel", category: "events", aliases: ["hotel room", "guest house"] },
+  { name: "Car rental", category: "events", aliases: ["car hire", "rent a car", "bus hire"] },
+  { name: "Canopy & chairs rental", category: "events", aliases: ["canopy", "chairs", "tables", "tent"] },
+  { name: "Equipment rental", category: "events", aliases: ["generator rental", "sound system rental", "projector"] },
 ];
 
 export type Suggestion = { label: string; kind: "profession" | "category" | "skill"; category?: string; href: string };
@@ -153,7 +153,7 @@ export function suggest(query: string, skills: string[] = [], limit = 7): Sugges
     if (score > 0) out.push({ label: p.name, kind: "profession", category: p.category, href: `/search?q=${encodeURIComponent(p.name)}`, score: score + 2 });
   }
   for (const c of CATEGORIES) {
-    const score = Math.max(matchScore(query, c.name), ...c.name.split(" & ").map((part) => matchScore(query, part)));
+    const score = Math.max(matchScore(query, c.name), ...[...c.name.split(/, | & /), ...c.keywords].map((part) => matchScore(query, part)));
     if (score > 0) out.push({ label: c.name, kind: "category", href: `/search?category=${c.slug}`, score });
   }
   const seen = new Set(out.map((o) => norm(o.label)));
@@ -176,7 +176,7 @@ export function closestField(query: string): { label: string; category: Category
     if (score >= 40 && (!best || score > best.score)) best = { label: p.name, category: p.category, profession: p.name, score };
   }
   for (const c of CATEGORIES) {
-    const score = Math.max(matchScore(query, c.name), ...c.name.split(" & ").map((part) => matchScore(query, part)));
+    const score = Math.max(matchScore(query, c.name), ...[...c.name.split(/, | & /), ...c.keywords].map((part) => matchScore(query, part)));
     if (score >= 40 && (!best || score > best.score)) best = { label: c.name, category: c.slug, profession: null, score };
   }
   return best && { label: best.label, category: best.category, profession: best.profession };

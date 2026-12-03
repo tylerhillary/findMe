@@ -18,24 +18,14 @@ import { Avatar, FieldError, Input, Label, btn, cn } from "@/components/ui";
 import { EMPTY_PLACE, PlaceInput, type PlaceValue } from "@/components/place-input";
 
 const SUGGESTIONS: Record<string, string[]> = {
-  design: ["Logo Design", "UI Design", "Illustration", "Figma", "Branding"],
-  development: ["React", "Website Development", "Node.js", "Python", "WordPress"],
-  writing: ["Copywriting", "Proofreading", "Translation", "Blog Writing", "CV Writing"],
-  marketing: ["Social Media Marketing", "SEO", "Google Ads", "Email Marketing"],
-  home: ["Plumbing", "Electrical Wiring", "Cleaning", "Painting", "POP Ceiling", "Tiling"],
-  repairs: ["Laptop Repair", "Phone Screen Replacement", "Network Setup", "AC Repair"],
-  tutoring: ["Mathematics", "English", "JAMB Preparation", "WAEC Preparation", "Coding for Kids"],
-  photo: ["Photography", "Video Editing", "Drone Footage", "Photo Editing"],
-  music: ["Mixing", "Guitar Lessons", "Beat Production", "Voice Over"],
-  business: ["Bookkeeping", "Tax Filing", "Business Plans", "Excel"],
-  wellness: ["Personal Training", "Yoga", "Nutrition Coaching", "Massage"],
-  events: ["Makeup", "Gele Tying", "Event Planning", "DJ", "MC", "Event Decoration"],
-  fashion: ["Tailoring", "Ankara Styles", "Aso-ebi", "Agbada", "Hair Braiding"],
-  auto: ["Car Diagnostics", "Car Servicing", "Panel Beating", "Car AC Repair", "Vulcanizing"],
-  power: ["Solar Installation", "Inverter Installation", "Generator Repair", "Changeover Installation"],
-  logistics: ["Dispatch Delivery", "Same-day Delivery", "Moving & Haulage", "Interstate Delivery"],
-  food: ["Private Chef", "Event Catering", "Small Chops", "Cake Baking", "Nigerian Soups", "Meal Prep"],
-  cleaning: ["House Cleaning", "Deep Cleaning", "Fumigation", "Laundry", "Dry Cleaning"],
+  home: ["Plumbing", "Electrical Wiring", "Painting", "Tiling", "AC Repair", "Solar Installation", "Generator Repair", "House Cleaning", "Fumigation"],
+  tech: ["Website Development", "React", "Python", "Laptop Repair", "Phone Repair", "Network Setup", "Data Analysis"],
+  creative: ["Graphic Design", "Logo Design", "Photography", "Video Editing", "Beat Production", "Copywriting", "Translation"],
+  business: ["Bookkeeping", "Tax Filing", "Business Plans", "Social Media Marketing", "SEO", "Sales"],
+  education: ["Mathematics", "English", "JAMB Preparation", "WAEC Preparation", "Coding for Kids", "Music Lessons"],
+  beauty: ["Makeup", "Hair Braiding", "Barbing", "Tailoring", "Aso-ebi", "Personal Training", "Massage"],
+  events: ["Event Planning", "Event Decoration", "DJ", "MC", "Event Catering", "Small Chops", "Cake Baking", "Canopy Rental"],
+  auto: ["Car Diagnostics", "Car Servicing", "Panel Beating", "Vulcanizing", "Dispatch Delivery", "Moving & Haulage"],
 };
 
 type Role = "client" | "provider";

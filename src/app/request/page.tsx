@@ -10,6 +10,7 @@ import { formatNgPhone } from "@/lib/phone";
 import type { JobDoc, UserDoc } from "@/lib/schema";
 import { RequestForm, type PickedPro } from "./request-form";
 import { placeOf } from "@/lib/lgas";
+import { normalizeCategory } from "@/lib/categories";
 import { FarAwayCheck } from "@/components/far-away-check";
 import { shownName } from "@/lib/names";
 
@@ -86,7 +87,7 @@ async function Content({ searchParams }: { searchParams: PageProps<"/request">["
           street: from?.street ?? "",
           landmark: from?.landmark ?? "",
         },
-        category: repeat?.category ?? picked?.category ?? "",
+        category: normalizeCategory(repeat?.category ?? picked?.category),
         details: repeat?.details ?? "",
         requirements: repeat?.requirements?.join("\n") ?? "",
       }}

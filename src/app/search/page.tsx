@@ -11,7 +11,7 @@ import { SearchBar } from "@/components/search-bar";
 import { ProviderCard, ProviderCardSkeleton } from "@/components/provider-card";
 import { StaggerItem } from "@/components/motion";
 import { btn } from "@/components/ui";
-import { CATEGORIES, categoryName, isCategory } from "@/lib/categories";
+import { CATEGORIES, categoryName, isCategory, normalizeCategory } from "@/lib/categories";
 import { CategoryIcon } from "@/components/category-icon";
 import { NIGERIAN_STATES } from "@/lib/nigeria";
 import { searchProviders, type SearchParams } from "@/lib/queries";
@@ -39,7 +39,7 @@ function parse(raw: Raw): SearchParams {
   const state = one("state");
   return {
     q: one("q")?.slice(0, 100),
-    category: cat && isCategory(cat) ? cat : undefined,
+    category: cat && isCategory(normalizeCategory(cat)) ? normalizeCategory(cat) : undefined,
     sort: sort === "rating" || sort === "price_low" || sort === "price_high" ? sort : "relevance",
     available: one("available") === "1",
     maxRate: Number.isFinite(max) && max > 0 ? max : undefined,

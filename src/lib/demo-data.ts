@@ -27,7 +27,7 @@ export const PROS: SeedPro[] = [
     headline: "Brand & UI designer for ambitious Nigerian startups",
     bio: "Eight years shaping identities and product interfaces for fintechs, restaurants and fashion brands across Lagos. I turn fuzzy ideas into clear, memorable brands people love.",
     location: "Lekki, Lagos",
-    category: "design",
+    category: "creative",
     rate: 15000,
     skills: [["Logo Design", "Expert"], ["UI Design", "Expert"], ["Figma", "Expert"], ["Brand Strategy", "Intermediate"]],
     services: [
@@ -40,7 +40,7 @@ export const PROS: SeedPro[] = [
     headline: "Full-stack developer · React, Node & Paystack integrations",
     bio: "I build fast, reliable websites and web apps end to end. Former fintech engineer in Yaba, now helping SMEs go online with payments that just work.",
     location: "Yaba, Lagos",
-    category: "development",
+    category: "tech",
     rate: 20000,
     skills: [["React", "Expert"], ["Next.js", "Expert"], ["Node.js", "Expert"], ["Paystack Integration", "Expert"], ["Website Development", "Expert"]],
     services: [
@@ -66,7 +66,7 @@ export const PROS: SeedPro[] = [
     headline: "Maths & physics tutor · WAEC, NECO & JAMB",
     bio: "Patient tutor who makes hard topics click. 300+ students coached to better WAEC and JAMB scores, home lessons in Ibadan or online.",
     location: "Bodija, Ibadan",
-    category: "tutoring",
+    category: "education",
     rate: 5000,
     skills: [["Mathematics", "Expert"], ["Physics", "Expert"], ["JAMB Preparation", "Expert"], ["WAEC Preparation", "Expert"]],
     services: [
@@ -79,7 +79,7 @@ export const PROS: SeedPro[] = [
     headline: "Copywriter & translator (English · Hausa)",
     bio: "Words that sell without sounding salesy. Website copy, product descriptions, radio jingles and Hausa translation for brands reaching the North.",
     location: "Nassarawa, Kano",
-    category: "writing",
+    category: "creative",
     rate: 10000,
     skills: [["Copywriting", "Expert"], ["Hausa Translation", "Expert"], ["Content Strategy", "Intermediate"], ["SEO Writing", "Intermediate"]],
     services: [
@@ -92,7 +92,7 @@ export const PROS: SeedPro[] = [
     headline: "Wedding & portrait photographer",
     bio: "Natural light, honest moments. 150+ traditional and white weddings covered across the South-West — I love telling your story through images.",
     location: "Ikeja, Lagos",
-    category: "photo",
+    category: "creative",
     rate: 30000,
     skills: [["Wedding Photography", "Expert"], ["Portrait Photography", "Expert"], ["Photo Editing", "Expert"], ["Lightroom", "Expert"]],
     services: [
@@ -105,7 +105,7 @@ export const PROS: SeedPro[] = [
     headline: "Social media & Instagram ads manager",
     bio: "I help restaurants, boutiques and online vendors get more customers from Instagram, TikTok and Google — with honest monthly reports.",
     location: "Independence Layout, Enugu",
-    category: "marketing",
+    category: "business",
     rate: 10000,
     skills: [["Instagram Marketing", "Expert"], ["Facebook Ads", "Expert"], ["Google Ads", "Intermediate"], ["Social Media Management", "Expert"]],
     services: [
@@ -148,7 +148,7 @@ export const PROS: SeedPro[] = [
     headline: "Music producer, mixing & mastering engineer",
     bio: "Afrobeats, gospel and highlife mixes that slap on radio and streaming. Analog warmth, modern punch.",
     location: "Surulere, Lagos",
-    category: "music",
+    category: "creative",
     rate: 15000,
     skills: [["Mixing", "Expert"], ["Mastering", "Expert"], ["Beat Production", "Expert"], ["Afrobeats Production", "Expert"]],
     services: [
@@ -161,7 +161,7 @@ export const PROS: SeedPro[] = [
     headline: "Fitness coach & nutrition consultant",
     bio: "Certified personal trainer helping busy people move better, eat smarter with Nigerian meals, and feel stronger.",
     location: "GRA, Port Harcourt",
-    category: "wellness",
+    category: "beauty",
     rate: 7000,
     skills: [["Personal Training", "Expert"], ["Nutrition Coaching", "Expert"], ["Yoga", "Intermediate"]],
     services: [
@@ -174,7 +174,7 @@ export const PROS: SeedPro[] = [
     headline: "Phone, laptop & network repair technician",
     bio: "Screens, batteries, slow laptops and Wi-Fi that won't behave. Same-day fixes for most devices, pickup available in Owerri.",
     location: "Owerri, Imo",
-    category: "repairs",
+    category: "home",
     rate: 5000,
     skills: [["Laptop Repair", "Expert"], ["Phone Screen Replacement", "Expert"], ["Network Setup", "Intermediate"], ["Data Recovery", "Intermediate"]],
     services: [
@@ -200,7 +200,7 @@ export const PROS: SeedPro[] = [
     headline: "Mobile app developer · Flutter & React Native",
     bio: "Cross-platform apps that feel native. From MVP to Play Store and App Store, with clean code you can grow.",
     location: "Garki, FCT Abuja",
-    category: "development",
+    category: "tech",
     rate: 18000,
     skills: [["Flutter", "Expert"], ["React Native", "Expert"], ["Firebase", "Expert"], ["Mobile App Development", "Expert"]],
     services: [
@@ -213,7 +213,7 @@ export const PROS: SeedPro[] = [
     headline: "Video editor & motion designer",
     bio: "YouTube videos, skits, adverts and reels that keep people watching. Snappy edits, clean motion graphics.",
     location: "Ilorin, Kwara",
-    category: "photo",
+    category: "creative",
     rate: 10000,
     skills: [["Video Editing", "Expert"], ["Motion Graphics", "Expert"], ["After Effects", "Expert"], ["CapCut", "Expert"]],
     services: [
@@ -226,7 +226,7 @@ export const PROS: SeedPro[] = [
     headline: "Fashion designer & tailor — native and corporate wear",
     bio: "Agbada, kaftans, ankara gowns and sharp corporate suits, cut to fit. Aso-ebi orders for families and bridal trains welcome.",
     location: "Onitsha, Anambra",
-    category: "fashion",
+    category: "beauty",
     rate: 0,
     skills: [["Tailoring", "Expert"], ["Ankara Styles", "Expert"], ["Aso-ebi", "Expert"], ["Agbada", "Intermediate"]],
     services: [
@@ -254,7 +254,7 @@ export const PROS: SeedPro[] = [
     headline: "Solar, inverter & generator installer",
     bio: "Beat NEPA wahala for good. Solar and inverter systems sized for your home or shop, plus generator repair and servicing.",
     location: "Benin City, Edo",
-    category: "power",
+    category: "home",
     rate: 10000,
     skills: [["Solar Installation", "Expert"], ["Inverter Installation", "Expert"], ["Generator Repair", "Expert"]],
     services: [
@@ -268,7 +268,7 @@ export const PROS: SeedPro[] = [
     headline: "Dispatch rider & same-day delivery",
     bio: "Reliable dispatch across Lagos mainland and island. Documents, food, parcels and online orders, delivered the same day.",
     location: "Surulere, Lagos",
-    category: "logistics",
+    category: "auto",
     rate: 0,
     skills: [["Dispatch Delivery", "Expert"], ["Same-day Delivery", "Expert"], ["Moving & Haulage", "Intermediate"]],
     services: [
@@ -281,7 +281,7 @@ export const PROS: SeedPro[] = [
     headline: "Caterer — small chops, jollof & event catering",
     bio: "Party jollof that people talk about. Small chops, cakes and full event catering for 20 to 500 guests.",
     location: "Jos, Plateau",
-    category: "food",
+    category: "events",
     showPhone: true,
     rate: 0,
     skills: [["Event Catering", "Expert"], ["Small Chops", "Expert"], ["Cake Baking", "Intermediate"]],
@@ -295,7 +295,7 @@ export const PROS: SeedPro[] = [
     headline: "Private chef · dinners, meal prep & Nigerian fusion",
     bio: "Trained chef who cooks in your home. Intimate dinners, weekly meal prep for busy families, and Nigerian classics with a modern twist.",
     location: "Victoria Island, Lagos",
-    category: "food",
+    category: "events",
     rate: 15000,
     skills: [["Private Chef", "Expert"], ["Meal Prep", "Expert"], ["Nigerian Cuisine", "Expert"], ["Continental Cuisine", "Intermediate"]],
     services: [
@@ -308,7 +308,7 @@ export const PROS: SeedPro[] = [
     headline: "Home cook — native soups, stews & office lunches",
     bio: "Egusi, ogbono, afang, banga and more, cooked fresh the way mama makes it. Soups in bulk for your freezer, or daily lunch for your office.",
     location: "Wuse, FCT Abuja",
-    category: "food",
+    category: "events",
     rate: 0,
     skills: [["Nigerian Soups", "Expert"], ["Home Cooking", "Expert"], ["Office Lunch Catering", "Intermediate"]],
     services: [
@@ -321,7 +321,7 @@ export const PROS: SeedPro[] = [
     headline: "Cake baker — birthdays, weddings & chops boxes",
     bio: "Beautiful cakes that taste even better. Fondant and buttercream designs, wedding cakes and party packs across Port Harcourt.",
     location: "GRA, Port Harcourt",
-    category: "food",
+    category: "events",
     rate: 0,
     showPhone: true,
     skills: [["Cake Baking", "Expert"], ["Wedding Cakes", "Expert"], ["Small Chops", "Intermediate"]],
@@ -335,7 +335,7 @@ export const PROS: SeedPro[] = [
     headline: "Home & office cleaning, deep cleaning and fumigation",
     bio: "Trained, background-checked team for regular cleaning, post-construction deep cleans and fumigation. We bring our own equipment.",
     location: "Ikeja, Lagos",
-    category: "cleaning",
+    category: "home",
     rate: 5000,
     showPhone: true,
     skills: [["House Cleaning", "Expert"], ["Deep Cleaning", "Expert"], ["Fumigation", "Expert"], ["Post-construction Cleaning", "Intermediate"]],
@@ -349,7 +349,7 @@ export const PROS: SeedPro[] = [
     headline: "Laundry & dry cleaning with free pickup",
     bio: "Wash, iron and dry clean for homes and offices. Free pickup and delivery within Kano city, 48-hour turnaround.",
     location: "Nassarawa, Kano",
-    category: "cleaning",
+    category: "home",
     rate: 0,
     skills: [["Laundry", "Expert"], ["Dry Cleaning", "Expert"], ["Ironing", "Expert"]],
     services: [

@@ -30,7 +30,7 @@ import { CATEGORIES } from "@/lib/categories";
 import { getNow, getMyProfile, getMyServices, searchProviders, type MyService, type ProviderCard as ProCard } from "@/lib/queries";
 import { getMyJobs, getOpenJobsFor, type JobWithId, type OpenJob } from "@/lib/job-queries";
 import { nearness, placeLabel, type Place } from "@/lib/lgas";
-import { categoryName } from "@/lib/categories";
+import { categoryName, normalizeCategory } from "@/lib/categories";
 import { ProviderCard } from "@/components/provider-card";
 import { OfferButton } from "./offer-button";
 import { BioPrompt } from "./bio-prompt";
@@ -89,7 +89,7 @@ async function Overview({ searchParams }: { searchParams: Promise<Record<string,
   const place: Place = { state: profile.state, lga: profile.lga };
   const [open, nearby, workPhotos] = await Promise.all([
     isPro ? getOpenJobsFor(user.id, [profile.category, ...services.map((s) => s.category)], place) : null,
-    isPro ? null : availablePros(user.id, place, asked[0]?.category),
+    isPro ? null : availablePros(user.id, place, normalizeCategory(asked[0]?.category)),
     isPro ? getWorkPhotos(user.id).then((w) => w.length).catch(() => 0) : 0,
   ]);
 
@@ -573,7 +573,7 @@ function ServicesPanel({ services }: { services: MyService[] }) {
 }
 
 function ExplorePanel() {
-  const picks = ["food", "repairs", "home", "tutoring", "events", "cleaning"].map((slug) => CATEGORIES.find((c) => c.slug === slug)).filter((c) => !!c);
+  const picks = ["home", "events", "beauty", "education", "auto", "tech"].map((slug) => CATEGORIES.find((c) => c.slug === slug)).filter((c) => !!c);
   const list = picks.length >= 4 ? picks : CATEGORIES.slice(0, 6);
   return (
     <Panel title="Popular on findMe" action={<PanelLink href="/search">Browse all</PanelLink>}>

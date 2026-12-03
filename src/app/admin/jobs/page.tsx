@@ -9,7 +9,7 @@ import { isAdmin } from "@/lib/admin";
 import { db } from "@/lib/firebase-admin";
 import { settleOverdueBrokerJobs } from "@/lib/broker";
 import { jobStatusLabel } from "@/lib/job-status";
-import { categoryName } from "@/lib/categories";
+import { categoryName, normalizeCategory } from "@/lib/categories";
 import { formatNgPhone, telLink } from "@/lib/phone";
 import { rateSuffix, asRateUnit } from "@/lib/price";
 import { feeOnJob } from "@/lib/fees";
@@ -67,7 +67,7 @@ async function Content() {
     .map((d) => ({ id: d.id, u: d.data() as UserDoc }))
     .filter(({ u }) => !u.banned)
     .map(({ id, u }) => ({
-      id, u,
+      id, u, cat: normalizeCategory(u.category),
       rating: u.reviewCount ? (u.ratingSum ?? 0) / u.reviewCount : 0,
     }));
   const proById = new Map(pros.map((p) => [p.id, p]));
@@ -80,10 +80,10 @@ async function Content() {
 
   const optionsFor = (j: Job): ProOption[] =>
     pros
-      .filter((p) => p.u.category === j.category || p.id === j.preferredProId || p.id === j.proId)
-      .concat(pros.filter((p) => j.interested?.includes(p.id) && p.u.category !== j.category && p.id !== j.preferredProId && p.id !== j.proId))
+      .filter((p) => p.cat === normalizeCategory(j.category) || p.id === j.preferredProId || p.id === j.proId)
+      .concat(pros.filter((p) => j.interested?.includes(p.id) && p.cat !== normalizeCategory(j.category) && p.id !== j.preferredProId && p.id !== j.proId))
       .sort((a, b) => Number(b.id === j.preferredProId) - Number(a.id === j.preferredProId) || Number(!!j.interested?.includes(b.id)) - Number(!!j.interested?.includes(a.id)) || Number(!!b.u.phoneConfirmed) - Number(!!a.u.phoneConfirmed) || b.rating - a.rating)
-      .concat(pros.filter((p) => p.u.category !== j.category && p.id !== j.preferredProId && p.id !== j.proId && !j.interested?.includes(p.id)))
+      .concat(pros.filter((p) => p.cat !== normalizeCategory(j.category) && p.id !== j.preferredProId && p.id !== j.proId && !j.interested?.includes(p.id)))
       .map((p) => ({
         id: p.id,
         preferred: p.id === j.preferredProId,

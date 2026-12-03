@@ -7,7 +7,7 @@ import { connection } from "next/server";
 import { cacheLife, cacheTag } from "next/cache";
 import { AggregateField } from "firebase-admin/firestore";
 import { db } from "./firebase-admin";
-import { CATEGORIES, categoryName, type RequestStatus } from "./categories";
+import { CATEGORIES, categoryName, normalizeCategory, type RequestStatus } from "./categories";
 import { inState } from "./nigeria";
 import { nearness, placeOf, type Place } from "./lgas";
 import { publicName } from "./names";
@@ -65,7 +65,7 @@ function cardFrom(id: string, u: UserDoc): ProviderCard {
     headline: u.headline ?? "",
     location: u.location ?? "",
     ...placeOf(u),
-    category: u.category ?? "",
+    category: normalizeCategory(u.category),
     hourlyRate: u.hourlyRate ?? 0,
     rateUnit: asRateUnit(u.rateUnit),
     available: u.available !== false,
@@ -109,7 +109,7 @@ async function loadCatalog(): Promise<CatalogEntry[]> {
   const byUser = new Map<string, CatalogEntry["services"]>();
   for (const d of services.docs) {
     const s = d.data() as Pick<ServiceDoc, "userId" | "title" | "description" | "category">;
-    byUser.set(s.userId, [...(byUser.get(s.userId) ?? []), { title: s.title, description: s.description, category: s.category }]);
+    byUser.set(s.userId, [...(byUser.get(s.userId) ?? []), { title: s.title, description: s.description, category: normalizeCategory(s.category) }]);
   }
   return users.docs
     .filter((d) => !(d.data() as UserDoc).flagged && !(d.data() as UserDoc).banned) // reported (hidden until reviewed) or banned
@@ -343,7 +343,7 @@ export async function getProviderProfile(id: string): Promise<ProviderProfile | 
     services: servicesSnap.docs
       .map((d) => ({ id: d.id, ...(d.data() as ServiceDoc) }))
       .sort((a, b) => a.createdAt - b.createdAt)
-      .map((s) => ({ id: s.id, title: s.title, description: s.description, category: s.category, price: s.price, priceUnit: s.priceUnit, deliveryDays: s.deliveryDays })),
+      .map((s) => ({ id: s.id, title: s.title, description: s.description, category: normalizeCategory(s.category), price: s.price, priceUnit: s.priceUnit, deliveryDays: s.deliveryDays })),
     reviews: reviewDocs.map((r) => ({
       id: r.id,
       rating: r.rating,
@@ -385,7 +385,7 @@ export async function getMyProfile(userId: string) {
     ...placeOf(u),
     street: u.street ?? "",
     landmark: u.landmark ?? "",
-    category: u.category ?? "",
+    category: normalizeCategory(u.category),
     hourly_rate: u.hourlyRate ?? 0,
     rate_unit: asRateUnit(u.rateUnit),
     available: u.available !== false,
@@ -409,7 +409,7 @@ export async function getMyServices(userId: string): Promise<MyService[]> {
   return snap.docs
     .map((d) => ({ id: d.id, ...(d.data() as ServiceDoc) }))
     .sort((a, b) => b.createdAt - a.createdAt)
-    .map((s) => ({ id: s.id, title: s.title, description: s.description, category: s.category, price: s.price, price_unit: s.priceUnit, delivery_days: s.deliveryDays }));
+    .map((s) => ({ id: s.id, title: s.title, description: s.description, category: normalizeCategory(s.category), price: s.price, price_unit: s.priceUnit, delivery_days: s.deliveryDays }));
 }
 
 export type RequestSummary = {

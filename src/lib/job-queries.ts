@@ -6,6 +6,7 @@ import type { JobDoc, UserDoc } from "./schema";
 import { hasTeamBadge } from "./team";
 import { photoUrl } from "./photos";
 import { nearness, placeOf, type Place } from "./lgas";
+import { normalizeCategory } from "./categories";
 
 export type JobWithId = JobDoc & { id: string };
 
@@ -60,20 +61,20 @@ export type OpenJobsByPlace = { near: OpenJob[]; sameState: OpenJob[]; far: Open
  */
 export async function getOpenJobsFor(uid: string, categories: string[], place: Place): Promise<OpenJobsByPlace> {
   await connection();
-  const cats = new Set(categories.filter(Boolean));
+  const cats = new Set(categories.map(normalizeCategory).filter(Boolean));
   const out: OpenJobsByPlace = { near: [], sameState: [], far: [], place };
   if (!cats.size) return out;
   const snap = await db().collection("jobs").where("status", "in", OPEN).get();
   snap.docs
     .map((d) => ({ id: d.id, ...(d.data() as JobDoc) }))
-    .filter((j) => !j.proId && j.clientId !== uid && (j.preferredProId === uid || cats.has(j.category)))
+    .filter((j) => !j.proId && j.clientId !== uid && (j.preferredProId === uid || cats.has(normalizeCategory(j.category))))
     .sort((a, b) => Number(b.preferredProId === uid) - Number(a.preferredProId === uid) || b.createdAt - a.createdAt)
     .forEach((j) => {
       const n = j.preferredProId === uid ? "same_lga" : nearness(place, placeOf(j));
       const row: OpenJob = {
         id: j.id,
         title: j.title,
-        category: j.category,
+        category: normalizeCategory(j.category),
         area: j.location,
         when: j.when,
         createdAt: j.createdAt,

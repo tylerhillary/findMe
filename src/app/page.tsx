@@ -296,7 +296,7 @@ async function CategoriesWithCounts() {
 
 function CategoryGrid({ counts }: { counts: Map<string, number> | null }) {
   return (
-    <Stagger className="grid grid-cols-2 gap-2 sm:gap-4 md:grid-cols-3 xl:grid-cols-6">
+    <Stagger className="grid grid-cols-2 gap-2 sm:gap-4 lg:grid-cols-4">
       {CATEGORIES.map((c) => (
         <StaggerItem key={c.slug}>
           <Link
