@@ -32,10 +32,10 @@ export const emailConfigured = () =>
  * Sends one email. Replies go to findMe's official inbox unless `replyTo` says otherwise (a
  * customer's message to findMe is answered by replying straight to the customer).
  */
-export async function sendEmail({ to, subject, html, replyTo = SUPPORT_EMAIL }: { to: string; subject: string; html: string; replyTo?: string }): Promise<boolean> {
+export async function sendEmail({ to, subject, html, replyTo = SUPPORT_EMAIL, copyInbox = true }: { to: string; subject: string; html: string; replyTo?: string; copyInbox?: boolean }): Promise<boolean> {
   // findMe's official inbox gets a hidden copy of everything sent to customers, so the team can see
-  // every message that went out.
-  const bcc = to.toLowerCase() === SUPPORT_EMAIL ? undefined : SUPPORT_EMAIL;
+  // every message that went out (a message to many people copies it once, not once per person).
+  const bcc = !copyInbox || to.toLowerCase() === SUPPORT_EMAIL ? undefined : SUPPORT_EMAIL;
   const mail: Mail = { to, bcc, subject: cleanSubject(subject), html, text: htmlToText(html), replyTo };
   if (smtpAccount()) return sendWithSmtp(mail);
   if (process.env.RESEND_API_KEY && process.env.EMAIL_FROM) return sendWithResend(mail);
